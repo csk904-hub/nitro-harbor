@@ -8563,24 +8563,24 @@ function traffic(s0, s1, n, lanes) {
 /* ───────── 차 성능, 부품, 아이템, 리그, 상금 ───────── 돈은 모두 만 원 단위 */
 const CARS = [                                                // top 최고 속도 · acc 가속 · grip 접지 · nit 나이트로 · mass 무게 (1 = 날치)
   { id: 'swift', name: '날치', kind: '스포츠 쿠페', price: 0, k: 1, st: { top: 1, acc: 1, grip: 1, nit: 1, mass: 1 }, tr: { exit: 1.8 }, note: '드리프트로 커브를 나올 때 더 세게 튀어 나갑니다' },
-  { id: 'puff', name: '복어', kind: '미니 해치백', price: 1500, k: 1.1, st: { top: .985, acc: 1.16, grip: 1.14, nit: 1.02, mass: .8 }, tr: { wall: .35 }, note: '벽에 부딪혀도 속도를 덜 잃습니다' },
-  { id: 'octo', name: '문어', kind: '랠리카', price: 3000, k: 1.25, st: { top: 1.005, acc: 1.18, grip: 1.22, nit: 1.02, mass: 1 }, tr: { drift: 1.35, slip: 1 }, note: '눈길과 흙길에서도 미끄러지지 않습니다' },
-  { id: 'crab', name: '꽃게', kind: '오프로드 버기', price: 5000, k: 1.4, st: { top: 1.015, acc: 1.34, grip: 1.16, nit: 1.08, mass: 1.1 }, tr: { scrape: 0, slip: .6 }, note: '벽을 긁으며 달려도 느려지지 않습니다' },
-  { id: 'orca', name: '범고래', kind: '머슬카', price: 8000, k: 1.6, st: { top: 1.045, acc: 1.3, grip: 1.02, nit: 1.16, mass: 1.35 }, tr: { ko: 2 }, note: '상대를 밀어내면 나이트로가 두 배로 찹니다' },
-  { id: 'whale', name: '대왕고래', kind: '레이싱 트럭', price: 12000, k: 1.8, st: { top: 1.05, acc: 1.12, grip: 1.06, nit: 1.2, mass: 2.4 }, tr: { ram: 1 }, note: '부딪히기만 해도 상대가 밀려납니다' },
-  { id: 'marlin', name: '청새치', kind: '포뮬러', price: 18000, k: 2.1, st: { top: 1.055, acc: 1.42, grip: 1.42, nit: 1.1, mass: .85 }, tr: { drift: 1.15 }, note: '커브를 가장 빠르게 돕니다' },
-  { id: 'shark', name: '백상아리', kind: '하이퍼카', price: 28000, k: 2.5, st: { top: 1.085, acc: 1.4, grip: 1.26, nit: 1.24, mass: 1.1 }, tr: { draft: 2.4 }, note: '앞차 뒤에 붙으면 나이트로가 빨리 찹니다' },
+  { id: 'puff', name: '복어', kind: '미니 해치백', price: 1500, k: 1, st: { top: .985, acc: 1.16, grip: 1.14, nit: 1.02, mass: .8 }, tr: { wall: .35 }, note: '벽에 부딪혀도 속도를 덜 잃습니다' },
+  { id: 'octo', name: '문어', kind: '랠리카', price: 3000, k: 1, st: { top: 1.005, acc: 1.18, grip: 1.22, nit: 1.02, mass: 1 }, tr: { drift: 1.35, slip: 1 }, note: '눈길과 흙길에서도 미끄러지지 않습니다' },
+  { id: 'crab', name: '꽃게', kind: '오프로드 버기', price: 5000, k: 1, st: { top: 1.015, acc: 1.34, grip: 1.16, nit: 1.08, mass: 1.1 }, tr: { scrape: 0, slip: .6 }, note: '벽을 긁으며 달려도 느려지지 않습니다' },
+  { id: 'orca', name: '범고래', kind: '머슬카', price: 8000, k: 1, st: { top: 1.045, acc: 1.3, grip: 1.02, nit: 1.16, mass: 1.35 }, tr: { ko: 2 }, note: '상대를 밀어내면 나이트로가 두 배로 찹니다' },
+  { id: 'whale', name: '대왕고래', kind: '레이싱 트럭', price: 12000, k: 1, st: { top: 1.05, acc: 1.12, grip: 1.06, nit: 1.2, mass: 2.4 }, tr: { ram: 1 }, note: '부딪히기만 해도 상대가 밀려납니다' },
+  { id: 'marlin', name: '청새치', kind: '포뮬러', price: 18000, k: 1, st: { top: 1.055, acc: 1.42, grip: 1.42, nit: 1.1, mass: .85 }, tr: { drift: 1.15 }, note: '커브를 가장 빠르게 돕니다' },
+  { id: 'shark', name: '백상아리', kind: '하이퍼카', price: 28000, k: 1, st: { top: 1.085, acc: 1.4, grip: 1.26, nit: 1.24, mass: 1.1 }, tr: { draft: 2.4 }, note: '앞차 뒤에 붙으면 나이트로가 빨리 찹니다' },
   // 변형 차(rx): 나이트로를 쓰면 추진기와 날개가 펴진다. dur 나이트로 시간, top3 3차에서 더 오르는 속도(m/s), hold 나이트로 중 접지, cap 캡슐이 채우는 양, back 3차가 끝나면 돌려받는 양
-  { id: 'nova', rx: 1, name: '노바', kind: 'RX-01 쌍발 부스터', price: 7000, k: 1.7, st: { top: 1.045, acc: 1.3, grip: 1.16, nit: 1.22, mass: 1 }, tr: { dur: 1.12 }, note: '나이트로가 조금 더 오래 갑니다' },
-  { id: 'vega', rx: 1, name: '베가', kind: 'RX-02 어깨 부스터', price: 9000, k: 1.9, st: { top: 1.05, acc: 1.36, grip: 1.3, nit: 1.22, mass: .95 }, tr: { hold: .2 }, note: '나이트로를 쓰는 동안 커브를 더 잘 돕니다' },
-  { id: 'rigel', rx: 1, name: '리겔', kind: 'RX-03 꽃잎 부스터', price: 11500, k: 2.1, st: { top: 1.075, acc: 1.24, grip: 1.14, nit: 1.3, mass: 1.1 }, tr: { top3: 3 }, note: '3차에서 최고 속도가 더 오릅니다' },
-  { id: 'orion', rx: 1, name: '오리온', kind: 'RX-04 네 발 부스터', price: 13500, k: 2.3, st: { top: 1.065, acc: 1.34, grip: 1.2, nit: 1.26, mass: 2 }, tr: { ko: 2, wall: .5 }, note: '벽에 강하고 밀어내면 나이트로가 두 배로 찹니다' },
-  { id: 'lyra', rx: 1, name: '리라', kind: 'RX-05 X날개 부스터', price: 16500, k: 2.5, st: { top: 1.07, acc: 1.5, grip: 1.42, nit: 1.26, mass: .75 }, tr: { drift: 1.4 }, note: '드리프트하면 나이트로가 더 많이 찹니다' },
-  { id: 'altair', rx: 1, name: '알타이르', kind: 'RX-06 독수리 날개', price: 19500, k: 2.8, st: { top: 1.085, acc: 1.44, grip: 1.32, nit: 1.3, mass: 1.05 }, tr: { pad: 1.8 }, note: '가속판을 밟으면 더 오래 빨라집니다' },
-  { id: 'sirius', rx: 1, name: '시리우스', kind: 'RX-07 전갈 꼬리', price: 23000, k: 3.1, st: { top: 1.09, acc: 1.5, grip: 1.3, nit: 1.36, mass: 1.3 }, tr: { draft: 2.4, ko: 1.5 }, note: '앞차에 붙거나 밀어내면 나이트로가 빨리 찹니다' },
-  { id: 'pulsar', rx: 1, name: '펄서', kind: 'RX-08 고리 부스터', price: 27000, k: 3.4, st: { top: 1.095, acc: 1.52, grip: 1.36, nit: 1.42, mass: 1.1 }, tr: { cap: 1.3 }, note: '캡슐이 나이트로를 더 많이 채웁니다' },
-  { id: 'polaris', rx: 1, name: '폴라리스', kind: 'RX-09 부채 날개', price: 29000, k: 3.8, st: { top: 1.105, acc: 1.56, grip: 1.48, nit: 1.42, mass: 1.15 }, tr: { slip: 1, scrape: .3 }, note: '눈길에서도 미끄러지지 않고 벽을 긁어도 빠릅니다' },
-  { id: 'quasar', rx: 1, name: '퀘이사', kind: 'RX-10 여섯 발 부스터', price: 35000, k: 4.4, st: { top: 1.12, acc: 1.64, grip: 1.5, nit: 1.5, mass: 1.3 }, tr: { top3: 3, back: 40 }, note: '3차가 끝나면 나이트로를 조금 돌려받습니다' }
+  { id: 'nova', rx: 1, name: '노바', kind: 'RX-01 쌍발 부스터', price: 7000, k: 1, st: { top: 1.045, acc: 1.3, grip: 1.16, nit: 1.22, mass: 1 }, tr: { dur: 1.12 }, note: '나이트로가 조금 더 오래 갑니다' },
+  { id: 'vega', rx: 1, name: '베가', kind: 'RX-02 어깨 부스터', price: 9000, k: 1.05, st: { top: 1.05, acc: 1.36, grip: 1.3, nit: 1.22, mass: .95 }, tr: { hold: .2 }, note: '나이트로를 쓰는 동안 커브를 더 잘 돕니다' },
+  { id: 'rigel', rx: 1, name: '리겔', kind: 'RX-03 꽃잎 부스터', price: 11500, k: 1.1, st: { top: 1.075, acc: 1.24, grip: 1.14, nit: 1.3, mass: 1.1 }, tr: { top3: 3 }, note: '3차에서 최고 속도가 더 오릅니다' },
+  { id: 'orion', rx: 1, name: '오리온', kind: 'RX-04 네 발 부스터', price: 13500, k: 1.15, st: { top: 1.065, acc: 1.34, grip: 1.2, nit: 1.26, mass: 2 }, tr: { ko: 2, wall: .5 }, note: '벽에 강하고 밀어내면 나이트로가 두 배로 찹니다' },
+  { id: 'lyra', rx: 1, name: '리라', kind: 'RX-05 X날개 부스터', price: 16500, k: 1.2, st: { top: 1.07, acc: 1.5, grip: 1.42, nit: 1.26, mass: .75 }, tr: { drift: 1.4 }, note: '드리프트하면 나이트로가 더 많이 찹니다' },
+  { id: 'altair', rx: 1, name: '알타이르', kind: 'RX-06 독수리 날개', price: 19500, k: 1.25, st: { top: 1.085, acc: 1.44, grip: 1.32, nit: 1.3, mass: 1.05 }, tr: { pad: 1.8 }, note: '가속판을 밟으면 더 오래 빨라집니다' },
+  { id: 'sirius', rx: 1, name: '시리우스', kind: 'RX-07 전갈 꼬리', price: 23000, k: 1.3, st: { top: 1.09, acc: 1.5, grip: 1.3, nit: 1.36, mass: 1.3 }, tr: { draft: 2.4, ko: 1.5 }, note: '앞차에 붙거나 밀어내면 나이트로가 빨리 찹니다' },
+  { id: 'pulsar', rx: 1, name: '펄서', kind: 'RX-08 고리 부스터', price: 27000, k: 1.4, st: { top: 1.095, acc: 1.52, grip: 1.36, nit: 1.42, mass: 1.1 }, tr: { cap: 1.3 }, note: '캡슐이 나이트로를 더 많이 채웁니다' },
+  { id: 'polaris', rx: 1, name: '폴라리스', kind: 'RX-09 부채 날개', price: 29000, k: 1.45, st: { top: 1.105, acc: 1.56, grip: 1.48, nit: 1.42, mass: 1.15 }, tr: { slip: 1, scrape: .3 }, note: '눈길에서도 미끄러지지 않고 벽을 긁어도 빠릅니다' },
+  { id: 'quasar', rx: 1, name: '퀘이사', kind: 'RX-10 여섯 발 부스터', price: 35000, k: 1.5, st: { top: 1.12, acc: 1.64, grip: 1.5, nit: 1.5, mass: 1.3 }, tr: { top3: 3, back: 40 }, note: '3차가 끝나면 나이트로를 조금 돌려받습니다' }
 ], CAR = Object.fromEntries(CARS.map(c => [c.id, c]));
 const STATS = [['top', '최고 속도', .95, 1.19], ['acc', '가속', .75, 3.1], ['grip', '접지', .8, 2.2], ['nit', '나이트로', .85, 1.95], ['mass', '차체', .55, 2.7]];
 /* 막대에 쓰는 값: 차가 타고난 것과 부품을 더한 것 */
