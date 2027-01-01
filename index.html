@@ -2125,7 +2125,7 @@ MAPS.push({
   },
   cross: [['city', 60], ['city', 250], ['city', 380], ['city', 506], ['city', 1014], ['city', 1200], ['city', 1360], ['city', 1560], ...[60, 230, 400, 560, 1230, 1500, 1690, 1800].map(o => ['city#2', o])],
   show0: [['port', 150, 0], ['yard', 330, 1], ['bridge', 320, 2], ['city', 100, 0], ['plant', 400, 3], ['final', 120, 1], ['city', 700, 2], ['bridge', 800, 3], ['bridge#2', 420, 1], ['yard#2', 500, 0], ['city#2', 700, 2]],
-  get whales() { return ['bridge', 'bridge#2'].map((k, i) => { const s = Track.zs(k) + [844, 1010][i]; return { kind: 0, s, a: s - 236, b: s - 8, H: 47, rev: i }; }); }, fw: true,
+  fw: true,
   build: [buildPort, buildYard, buildPlant, buildBridge, buildTunnel, buildCity, buildFinal], again: { '#2': [buildPort, buildYard, buildPlant, buildBridge, buildTunnel, buildCity] },
   floor: 'water', dry: s => inZone(s, 'tunnel', 30) || inZone(s, 'city', -1, 420) || inZone(s, 'yard', 420) || inZone(s, 'plant', -1, 760),
   orbs0() { const M_ = k => orb(Track.zs(k) + 730, -.06, .36, { c: [.86, .95, 1.06], r: .066, star: 1, low: 0 }), moon = M_('bridge'), late = M_('bridge#2'), sun = orb(Track.FINISH - 200, -.02, .075, { c: [3.4, 1.9, .7], r: .046, low: 0 }); sun.light.copy(sun.dir); sun.light.y += .35; sun.light.normalize(); return [moon, sun, late]; },
@@ -2255,7 +2255,7 @@ MAPS.push({
   orbs0() { const sun = orb(300, .62, .46, { c: [3.8, 3.5, 3.0], r: .03, low: .4 }), dusk = orb(300, .62, .46, { c: [3.6, 1.7, .8], r: .05, low: .4 }), moon = orb(Track.FINISH - 300, .34, .30, { c: [.86, .95, 1.06], r: .06, star: 1 }); { const h = Track.h(zoneOf('slope').s0 + 60) + .1; dusk.dir.set(Math.sin(h), .10, -Math.cos(h)).normalize(); dusk.glow = dusk.dir; } return [sun, dusk, moon]; },
   light(z) { return this.orbs[z.name === 'final' || z.key.endsWith('2') ? 2 : z.name === 'slope' || z.name === 'cave' ? 1 : 0]; },
   show0: [['lodge', 150, 0], ['pine', 420, 1], ['cliff', 410, 2], ['cave', 200, 0], ['slope', 330, 3], ['final', 390, 1], ['slope', 870, 2], ['pine', 900, 3], ['lodge#2', 260, 0], ['cliff#2', 300, 1], ['slope#2', 700, 2]],
-  get whales() { return [['slope', 1575], ['slope#2', 2130]].map(([k, o], i) => { const s = Track.zs(k) + o; return { kind: 2, s, a: s - 250, b: s - 8, H: 40, lv: 6, e: 54, c: [.94, .97, 1], rev: i }; }); }, fw: true, bal: { kind: 2 },
+  fw: true,
   wx: { n: 380, cols: [[1, 1, 1], [.86, .93, 1], [1, 1, 1]], fall: 2.0, sway: 1.8, size: [.045, .05], shape: 1, st: .012, lit: 1.0, wind: [1.5, 0, 1] },
   build: [buildLodge, buildPine, buildCliff, buildIce, buildSlope, buildLake], again: { '#2': [buildLodge, buildPine, buildCliff, buildIce, buildSlope] }, floor: 'land', dry: s => inZone(s, 'cave', 20, 60),
   sky: `
@@ -2341,15 +2341,11 @@ function buildMine() {
 }
 function pillar(s, side, off, h, brk = false) { if (spot(s, side, off, 0, .4) < 2) return; mat('carve', 0xf0d0a8); box(-1.5, 1.5, 0, 1.1, -1.5, 1.5, .1); cyl(0, 0, 1.1, h, 1.1, .95, 12, 2, .12, brk); if (!brk) { box(-1.5, 1.5, h, h + .9, -1.5, 1.5, .1); } else blob(1.8, .5, 1.4, 1.1, .8, 1.1, { su: .1 }); shade(s, side * (Track.hw(s) + off), 2.6, h, 'shBox'); }
 function obelisk(s, side, off, h) { if (spot(s, side, off, 0, .4) < 3) return; mat('carve', 0xf6d8b0); box(-2.4, 2.4, 0, 1.6, -2.4, 2.4, .1); const P = (y, w) => [[-w, y, -w], [w, y, -w], [w, y, w], [-w, y, w]], A = P(1.6, 1.5), D = P(h, .9); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(A[i], A[j], D[j], D[i], 0, 0, .3, h * .09, A[i][0] + A[j][0], .1, A[i][2] + A[j][2]); mat('plain', 0xffd46a, .8, .3); quad(D[i], D[j], [0, h + 2, 0], [0, h + 2, 0], 0, 0, 1, 1, D[i][0] + D[j][0], .5, D[i][2] + D[j][2]); mat('carve', 0xf6d8b0); } shade(s, side * (Track.hw(s) + off), 3.4, h, 'shBox'); }
-function whaleStatue(s, side, off) {                          // 엎드린 고래 석상
-  if (spot(s, side, off, 0, .4) < 9) return; mat('carve', 0xf0cca0); box(-5.5, 5.5, 0, 3, -12, 11, .08); mat('bone', 0xe8b07a); const R = t => 3.9 * Math.sin(Math.pow(clamp(t, .02, .98), .72) * Math.PI) + .25, n = 12, m = 10; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const P = (u, v) => { const t = u / m, a = v / n * TAU, r = R(t); return [Math.cos(a) * r, 6.4 + Math.sin(a) * r * .86 + smooth(.72, 1, t) * 3.4, -11 + t * 21]; }, A = P(i, j), Q = P(i + 1, j), D = P(i + 1, j + 1), E = P(i, j + 1); quad(A, Q, D, E, i * .2, j * .15, i * .2 + .2, j * .15 + .15, Math.cos((j + .5) / n * TAU), Math.sin((j + .5) / n * TAU), 0); }
-  for (const q of [-1, 1]) { quad([0, 10.0, 8.6], [0, 10.0, 11], [q * 5.2, 11.6, 13], [q * 4.4, 11.4, 10.6], 0, 0, 1, 1, 0, 1, -.2); quad([0, 9.6, 8.6], [0, 9.6, 11], [q * 5.2, 11.3, 13], [q * 4.4, 11.1, 10.6], 0, 0, 1, 1, 0, -1, .2); mat('plain', 0x3a2414); ball(q * 2.7, 6.9, -7.4, .42, 8, 5); mat('bone', 0xe8b07a); beam(q * 3.2, 4.6, -4, q * 6.6, 2.9, -1.4, 1.8, .6); } shade(s, side * (Track.hw(s) + off), 14, 11, 'shBox');
-}
 function ziggurat(s, side, off, r) { if (spot(s, side, off, rr(-.3, .3), 1) < r * .7) return; for (let i = 0; i < 6; i++) { const w = r * (1 - i / 6.4), h = r * .2; mat('carve', i % 2 ? 0xe8bc8a : 0xf4d0a0); box(-w, w, i * h, (i + 1) * h, -w, w, .04, .06, 'xXzZY'); } mat('plain', 0xffb060, 2.4, 0, 1); const f = -side; box(Math.min(f * r * .1, f * r * .2), Math.max(f * r * .1, f * r * .2), r * 1.2, r * 1.42, -r * .05, r * .05, 1, 1, 'xXzZY'); glow(0, r * 1.36, 0, r * .8, 0xff9a40); }
 function buildRuin() {
   const z = zoneOf('ruin'), a = z.s0, b = z.s1; for (const q of [-1, 1]) { land(a, b, q, sandPaint); lowwall(a, b, q, 'carve', 0xf4d2a8, 1.15, .8, .16); }
   for (let s = a + 24, i = 0; s < b; s += 15, i++) for (const q of [-1, 1]) pillar(s, q, 4.6, i % 5 === 3 ? rr(3, 6) : 11.5, i % 5 === 3); mat('carve', 0xf0d0a8); for (let s = a + 24; s < b - 20; s += 60) for (const q of [-1, 1]) { place(s + 7.5, q * (Track.hw(s) + 4.6)); if (Math.abs(Track.k(s)) < .002) { box(-1.3, 1.3, 12.2, 13.8, -9.2, 9.2, .1); } }
-  for (const [s, q] of [[a + 120, -1], [a + 340, 1], [a + 560, -1], [a + 800, 1], [a + 980, -1]]) whaleStatue(s, q, 19); for (const [s, q, h] of [[a + 60, 1, 19], [a + 230, -1, 23], [a + 480, 1, 22], [a + 700, -1, 25], [a + 900, 1, 21]]) obelisk(s, q, 13, h); for (const [s, q, o, r] of [[a + 420, -1, 110, 44], [a + 760, 1, 120, 52], [a + 1080, -1, 100, 40]]) ziggurat(s, q, o, r);
+  for (const [s, q, h] of [[a + 60, 1, 19], [a + 230, -1, 23], [a + 480, 1, 22], [a + 700, -1, 25], [a + 900, 1, 21]]) obelisk(s, q, 13, h); for (const [s, q, o, r] of [[a + 420, -1, 110, 44], [a + 760, 1, 120, 52], [a + 1080, -1, 100, 40]]) ziggurat(s, q, o, r);
   for (let s = a + 31; s < b; s += 30) for (const q of [-1, 1]) torch(s, q * (Track.hw(s) + 2.4), 2.8, .7, 0x6a4a2a); for (const s of [a + 10, a + 520, b - 40]) { place(s, 0); const w = fr.hw + 3.2; mat('carve', 0xf6d8b0); for (const q of [-1, 1]) { box(q * w - 2.2, q * w + 2.2, -.5, 13, -2.2, 2.2, .1); box(q * w - 2.6, q * w + 2.6, 13, 14, -2.6, 2.6, .1); } box(-w - 2.2, w + 2.2, 10.2, 13, -1.8, 1.8, .1); box(-w - 3, w + 3, 13, 14.4, -2.5, 2.5, .1); mat('plain', 0xffc860, 1.6, .2); const n = 10; for (let i = 0; i < n; i++) { const g = i / n * TAU, h = (i + 1) / n * TAU; quad([0, 12, -1.9], [Math.cos(g) * 1.5, 12 + Math.sin(g) * 1.5, -1.9], [Math.cos(h) * 1.5, 12 + Math.sin(h) * 1.5, -1.9], [0, 12, -1.9], 0, 0, 1, 1, 0, 0, -1); } glow(0, 12, -2.2, 6, 0xffb040); shade(s, 0, w * 2.4, 3, 'shBox', .9); }
   along(a, b, 40, 80, (s, q) => palmTree(s, q, rr(8, 12), rr(8, 12)));
 }
@@ -2399,7 +2395,7 @@ MAPS.push({
   orbs0() { const h0 = Track.h(zoneOf('ruin').s1 + 260) - .10, sun = orb(400, -1.05, .60, { c: [3.8, 3.3, 2.4], r: .03, low: .5 }), low = { ...sun, c: [4.2, 2.1, .8], r: .055, glow: new V3(Math.sin(h0), .07, -Math.cos(h0)).normalize() }; low.dir = low.glow; const moon = orb(Track.FINISH - 300, .42, .42, { c: [.9, .92, 1.0], r: .05, star: 1 }); moon.glow = low.glow; return [sun, low, moon]; },
   light(z) { return this.orbs[z.night ? 2 : z.name === 'ruin' || z.name === 'mine' || z.key === 'canyon#2' ? 1 : 0]; },
   show0: [['town', 150, 0], ['dune', 280, 1], ['canyon', 230, 2], ['mine', 200, 0], ['canyon', 500, 3], ['final', 410, 1], ['ruin', 330, 2], ['trestle', 80, 3], ['town#2', 300, 0], ['dune#2', 500, 1], ['ruin#2', 500, 2]],
-  whale: null, fw: true, bal: { kind: 1 }, wx: { n: 260, cols: [[1, .82, .55], [.95, .7, .42]], fall: .3, sway: 2.2, size: [.03, .04], shape: 1, st: .02, lit: .9, wind: [7, 0, 3] },
+  fw: true, wx: { n: 260, cols: [[1, .82, .55], [.95, .7, .42]], fall: .3, sway: 2.2, size: [.03, .04], shape: 1, st: .02, lit: .9, wind: [7, 0, 3] },
   build: [buildTown, buildDune, buildCanyon, buildTrestle, buildMine, buildRuin, buildOasis], again: { '#2': [buildCanyon, buildMine, buildTrestle, buildTown, buildDune, buildRuin] }, floor: 'land', dry: s => inZone(s, 'mine', 20, 60),
   road: `
   float isT=zo(z,0.),isD=zo(z,1.),isC=zo(z,2.),isB=zo(z,3.),isM=zo(z,4.),isR=zo(z,5.),isF=zo(z,6.); float ru=texture2D(uNoise,vec2(d*1.1,s*.028)*.35).g,ru2=texture2D(uNoise,vec2(d*2.3+4.,s*.05)*.35).b;
@@ -2525,7 +2521,7 @@ MAPS.push({
   orbs0() { for (const z of Track.zones) { const k = z.key.endsWith('2'); if (z.name === 'river') { z.br = k ? [z.s0 + 580, z.s0 + 810] : [z.s0 + 485, z.s0 + 715]; z.wy = Track.y(z.s0 + 440); z.rp = cutsIn(z)[0]; } if (z.name === 'palace') z.gates = k ? [z.s0 + 26, z.s0 + 520, z.s0 + 1130, z.s1 - 60] : [z.s0 + 26, z.s0 + 470, z.s0 + 880, z.s1 - 60]; } const p = zoneOf('palace'); const sun = orb(300, .9, .72, { c: [3.2, 3.0, 2.6], r: .03 }), gold = { ...sun, c: [3.4, 2.4, 1.2], r: .045 }, h = Track.h(p.s0 + 560) + .2; gold.dir = new V3(Math.sin(h), .22, -Math.cos(h)).normalize(); gold.glow = gold.dir; const moon = orb(Track.FINISH - 300, -.36, .40, { c: [.98, .95, .86], r: .07, star: 1 }); moon.glow = orb(Track.FINISH - 300, .05, .05, {}).dir; return [sun, gold, moon]; },
   light(z) { return this.orbs[z.night ? 2 : z.name === 'palace' ? 1 : 0]; },
   show0: [['gate', 150, 0], ['hanok', 130, 1], ['river', 520, 2], ['bamboo', 300, 0], ['hanok', 560, 3], ['final', 390, 1], ['palace', 100, 2], ['river', 240, 3], ['gate#2', 200, 0], ['hanok#2', 640, 2], ['palace#2', 420, 1]],
-  get whales() { const z = zoneOf('final'), y = zoneOf('gate#2'); return [{ kind: 3, mode: 'float', s: y.s0 + 330, s1: y.s0 + 420, d0: -74, d1: 60, yaw: 1.1, a: y.s0 - 260, b: y.s0 + 360, H: 40, sc: 1.6, c: [1.6, .6, 1.0] }, { kind: 3, mode: 'float', s: z.s0 + 590, s1: z.s0 + 690, d0: 78, d1: -66, yaw: -1.15, a: z.s0 - 10, b: z.s0 + 650, H: 44, sc: 1.8, c: [1.6, .7, .25] }]; }, fw: true, bal: null,
+  fw: true,
   wx: { n: 420, cols: [[1, .72, .84], [1, .84, .91], [1, .93, .96], [1, .64, .78]], fall: 1.0, sway: 2.6, size: [.17, .12], shape: 2, lit: 1.05, wind: [1.2, 0, .8] },
   build: [buildVillageGate, buildHanok, buildRiver, buildBamboo, buildPalace, buildLantern], again: { '#2': [buildBamboo, buildRiver, buildVillageGate, buildHanok, buildPalace] }, floor: 'land',
   roadFn: `float petal(vec2 p,float den){ vec2 i=floor(p),f=fract(p)-.5; float h=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5453),h2=fract(h*57.31); vec2 q=f-vec2(h-.5,h2-.5)*.5; float a=h*6.28; q=vec2(q.x*cos(a)+q.y*sin(a),(q.y*cos(a)-q.x*sin(a))*1.7); return step(h2,den)*smoothstep(.31,.22,length(q)); }`,
@@ -2646,7 +2642,7 @@ MAPS.push({
   orbs0() { for (const v of Track.zones) v.rp = cutsIn(v)[0]; const z = zoneOf('crater'), m = z.s1 - 46, h = Track.h(m), X = Track.X[m] - Math.cos(h) * 59, Z = Track.Z[m] - Math.sin(h) * 59; z.lk = Track.y(z.s1) - 7; this.az = Math.atan2(X - Track.X[200], -(Z - Track.Z[200])) / TAU; const sun = orb(300, -.95, .78, { c: [3.2, 3.1, 2.7], r: .03 }), dim = { ...sun, c: [.9, .45, .25], r: .04 }, F = Track.FINISH - 300, set = orb(F, -.16, .085, { c: [3.6, 1.9, .7], r: .06, low: .34 }); return [sun, dim, set, { ...sun, c: [3.4, 2.4, 1.3], r: .042 }]; },
   light(z) { return this.orbs[z.key === 'beach#2' || z.key === 'jungle#2' ? 3 : z.name === 'final' || z.name === 'tube' ? 2 : z.name === 'beach' || z.name === 'jungle' ? 0 : 1]; },
   show0: [['beach', 150, 0], ['jungle', 300, 1], ['lava', 230, 2], ['crater', 300, 0], ['crater', 620, 3], ['final', 700, 1], ['tube', 680, 2], ['beach', 780, 3], ['beach#2', 400, 0], ['lava#2', 500, 2], ['jungle#2', 620, 1]],
-  get whales() { return [['lava', 1160], ['lava#2', 1080]].map(([k, o], i) => { const s = Track.zs(k) + o; return { kind: 4, s, a: s - 240, b: s - 8, H: 36, lv: -LAVA, e: 56, c: [3.4, 1.0, .15], rev: i }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 300, cols: [[1.6, .5, .08], [1.3, .3, .05], [.5, .45, .45]], fall: -1.6, sway: 2.2, size: [.05, .06], shape: 3, st: .012, lit: 1.5, wind: [1, 0, 1] },
   build: [buildShore, buildJungle, buildAsh, buildLava, buildCrater, buildTube, buildSunset], again: { '#2': [buildShore, buildJungle, buildAsh, buildLava, buildTube] }, floor: 'water', dry: s => inZone(s, 'tube', -1, 60) || inZone(s, 'jungle', 260, 300) || inZone(s, 'lava', 60, -1) || inZone(s, 'crater', -1, -1),
   get sky2() { return `
@@ -2759,7 +2755,7 @@ MAPS.push({
   orbs0() { const F = Track.FINISH - 300, sun = orb(300, .7, .5, { c: [0, 0, 0], r: .02, star: 1 }), P = (s, az, e) => orb(s, az, e, {}).dir, v = d => `vec3(${d.x.toFixed(4)},${d.y.toFixed(4)},${d.z.toFixed(4)})`; this.gl = { sun: v(sun.dir), p1: v(P(F, -.60, .30)), p2: v(P(F, .44, .25)), p3: v(P(200, 1.05, .46)), p4: v(P(200, .33, .17)) }; const fin = { ...sun, glow: P(F, 0, .05) }; return [sun, fin]; },
   light(z) { return this.orbs[z.name === 'final' ? 1 : 0]; },
   show0: [['dock', 150, 0], ['ring', 60, 1], ['belt', 340, 2], ['moon', 360, 0], ['belt', 720, 3], ['final', 940, 1], ['moon', 900, 2], ['warp', 330, 3], ['belt#2', 700, 0], ['moon#2', 500, 1], ['ring#2', 60, 2]],
-  get whales() { return ['belt', 'moon#2'].map((k, i) => { const s = Track.zs(k), e = i ? -1 : 1; return { kind: 5, mode: 'float', s: s + 560, s1: s + 640, d0: -130 * e, d1: 90 * e, yaw: 1.15 * e, a: s - 60, b: s + 620, H: 30 + i * 8, sc: 2.1, c: [.4, .8, 2.2] }; }); }, fw: true, bal: { kind: 5, up: 30 },
+  fw: true,
   wx: { n: 160, cols: [[.5, 1.2, 2], [1.6, .6, 1.4], [1.6, 1.4, .6]], fall: .2, sway: 1.4, size: [.05, .06], shape: 3, st: .02, lit: 1.2 },
   build: [buildDock, buildRing, buildBelt, buildMoon, buildWarp, buildGalaxy], again: { '#2': [buildBelt, buildRing, buildMoon, buildDock, buildWarp] }, floor: null,
   skyFn: SPACE_FN + `
@@ -2843,7 +2839,7 @@ MAPS.push({
   },
   orbs0() { const sun = orb(120, .8, .74, { c: [3.6, 3.4, 3.0], r: .03, low: .4 }); return [sun]; }, light() { return this.orbs[0]; },
   show0: [['pit', 110, 0], ['wood', 260, 1], ['over', 330, 2], ['lake', 60, 0], ['arena', 200, 3], ['pit', 40, 1], ['lake', 330, 2], ['wood', 60, 3], ['wood#2', 300, 0], ['lake#2', 260, 1], ['arena', 460, 2]],
-  get whale() { const s = Track.L1 + zoneOf('over').s0 + 120; return { kind: 3, mode: 'float', s, s1: s + 120, d0: 92, d1: -70, yaw: -1.1, a: s - 330, b: s + 260, H: 40, sc: 1.7, c: [.9, 1.1, 1.5] }; }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 200, cols: [[1, 1, 1], [1, .3, .2], [.2, .5, 1], [1, .85, .2]], fall: 1.1, sway: 2.0, size: [.12, .09], shape: 0, lit: 1.05, wind: [1.4, 0, .6] },
   build: [buildPit, buildWood, buildOver, buildLoch, buildArena], again: { '#2': [buildWood, buildLoch] }, floor: 'land',
   road: `
@@ -2978,7 +2974,7 @@ MAPS.push({
   orbs0() { const y = s => Track.y(s); BED = [[0, SEA_Y - 26]]; for (const z of Track.zones) { const { s0: a, s1: b, name: n } = z; if (n === 'pier' || n === 'dive') { if (a) BED.push([a, SEA_Y - 26]); if (z.key === 'dive#3') BED.push([b, SEA_Y - 26]); } else if (n === 'reef') BED.push([a + 170, y(a + 170) - 8], [b, y(b) - 8]); else if (n === 'plaza') BED.push([b, y(b) - 8]); else if (n === 'deep') BED.push([a + 60, y(b) - 12], [b - 40, y(b) - 8]); else if (n === 'wreck') BED.push([a, y(a) - 3], [b, y(b) - 3]); else if (n === 'rise') BED.push([a + 120, y(a + 120) - 8], ...(z.key === 'rise' ? [[b, SEA_Y - 40]] : [[b - 60, y(b) - 7], [b, y(b) - 2]])); } BED.push([Track.N, y(Track.N - 2) - 2]); const sun = orb(200, .5, .95, { c: [3.4, 3.2, 2.7], r: .03 }), sea = { ...sun, c: [1.4, 2.0, 2.2], r: .02 }, dusk = { ...sun, ...orb(Track.zs('pier#2') + 460, -.2, .085, { c: [3.6, 1.9, .7], r: .06, low: .34 }), light: sun.light }; return [sun, sea, dusk]; },
   light(z) { return this.orbs[z.key === 'pier#2' ? 2 : z.name === 'pier' ? 0 : 1]; },
   show0: [['pier', 150, 0], ['reef', 420, 1], ['deep', 260, 2], ['wreck', 250, 0], ['reef', 900, 3], ['final', 400, 1], ['plaza', 120, 2], ['rise', 300, 3], ['pier#2', 300, 0], ['reef#2', 700, 1], ['deep#2', 300, 2]],
-  get whales() { return ['reef', 'reef#2'].map((k, i) => { const s = Track.zs(k) + [700, 760][i], e = i ? -1 : 1; return { kind: 0, mode: 'float', s, s1: s + 110, d0: -64 * e, d1: 58 * e, yaw: 1.1 * e, a: s - 210, b: s + 70, H: 27, sc: 1.6, c: [.6, 1.4, 1.8] }; }); }, fw: true, bal: { kind: 0, up: 34 },
+  fw: true,
   wx: { n: 420, cols: [[.8, 1, 1], [.6, .9, 1], [1, 1, 1]], fall: -.7, sway: 1.6, size: [.035, .05], shape: 1, st: .004, lit: 1.3, wind: [.4, 0, .3] },
   build: [buildPier, buildDive, buildReef, buildAqua, buildAbyss, buildWreck, buildRise, buildAtlantis], again: { '#2': [buildPier, buildDive, buildReef, buildAqua, buildWreck, buildAbyss, buildRise], '#3': [buildDive] }, floor: 'water', dry: s => s > Track.zs('dive') + 50 && s < Track.zs('pier#2') - 40 || s > Track.zs('dive#2') + 50,
   sky2: `
@@ -3111,7 +3107,7 @@ MAPS.push({
   orbs0() { const sun = orb(300, -.7, .10, { c: [3.8, 1.9, .8], r: .05, low: .42 }), moon = orb(Track.FINISH - 300, .3, .36, { c: [.98, .95, .9], r: .06, star: 1 }); return [sun, moon]; },
   light(z) { return this.orbs[z.key === 'gate' || z.key === 'lift' ? 0 : 1]; },
   show0: [['gate', 150, 0], ['loops', 40, 1], ['lift', 230, 2], ['woods', 300, 0], ['loops', 320, 3], ['final', 380, 1], ['helix', 200, 2], ['splash', 200, 3], ['lift#2', 500, 0], ['loops#2', 60, 1], ['helix#2', 300, 2]],
-  get whales() { return ['gate#2', 'final'].map((k, i) => { const s = Track.zs(k), e = i ? 1 : -1; return { kind: 3, mode: 'float', s: s + 590, s1: s + 690, d0: 78 * e, d1: -66 * e, yaw: -1.15 * e, a: s - 10, b: s + 650, H: 44 + (1 - i) * 26, sc: 1.8, c: [1.6, .7, 1.2] }; }); }, fw: true, bal: { kind: 3 },
+  fw: true,
   wx: { n: 260, cols: [[1.4, .5, .9], [1.4, 1.1, .4], [.4, 1.1, 1.5], [.7, 1.4, .7]], fall: 1.0, sway: 2.2, size: [.12, .09], shape: 0, lit: 1.2, wind: [.8, 0, .4] },
   build: [buildEntry, buildLift, buildLoops, buildWoodie, buildHelix, buildSplash, buildFest], again: { '#2': [buildEntry, buildLift, buildLoops, buildWoodie, buildHelix, buildSplash] }, floor: 'land',
   road: `
@@ -3230,7 +3226,7 @@ MAPS.push({
   orbs0() { const F = Track.FINISH - 300; for (const z of Track.zones) if (z.name === 'spiral') z.gy = SEA_Y + 1.6; const sun = orb(200, -.8, .78, { c: [3.5, 3.3, 2.9], r: .03 }), gold = orb(zoneOf('bridge').s0 + 300, -.35, .22, { c: [3.6, 2.6, 1.4], r: .045, low: .4 }), set = orb(F, -.20, .075, { c: [3.6, 1.8, .7], r: .062, low: .34 }), eve = { ...orb(Track.zs('coast#2') + 300, -.3, .09, { c: [3.6, 1.8, .7], r: .06, low: .34 }) }, moon = orb(Track.zs('bay#2') + 500, .25, .38, { c: [.9, .95, 1.05], r: .06, star: 1 }); return [sun, gold, set, eve, moon]; },
   light(z) { return this.orbs[z.night ? 4 : z.key === 'coast#2' ? 3 : z.name === 'final' ? 2 : z.name === 'bridge' || z.name === 'spiral' || z.name === 'exit' || z.name === 'tunnel' ? 1 : 0]; },
   show0: [['coast', 150, 0], ['bay', 340, 1], ['spiral', 300, 2], ['bridge', 240, 0], ['toll', 40, 3], ['final', 820, 1], ['bridge', 700, 2], ['coast', 620, 3], ['bay#2', 400, 0], ['spiral#2', 320, 2], ['bridge#2', 500, 1]],
-  get whales() { return ['bridge', 'bridge#2'].map((k, i) => { const s = Track.zs(k) + [1010, 1130][i]; return { kind: 0, s, a: s - 240, b: s - 8, H: 44, rev: i }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 160, cols: [[1, 1, 1], [1, .9, .7]], fall: .5, sway: 1.6, size: [.05, .04], shape: 2, lit: 1, wind: [2, 0, 1] },
   build: [buildCoast, buildToll, buildBay, buildTwin, buildSpiral, buildArchBridge, buildSunBeach], again: { '#2': [buildCoast, buildToll, buildBay, buildTwin, buildSpiral, buildArchBridge] }, floor: 'water', dry: s => inZone(s, 'tunnel', 30, 80),
   road: `
@@ -3387,7 +3383,7 @@ MAPS.push({
   },
   orbs0() { const m = orb(Track.zs('sky') + 500, .2, .42, { c: [1.0, .8, 1.1], r: .06, star: 1, low: 0 }); return [m]; }, light() { return this.orbs[0]; },
   show0: [['street', 150, 0], ['sky', 260, 1], ['spin', 330, 2], ['canal', 300, 0], ['arcade', 120, 3], ['sky#2', 240, 1], ['final', 420, 2], ['canal#2', 500, 0]],
-  get whales() { return ['sky', 'canal#2'].map((k, i) => { const s = Track.zs(k) + [330, 420][i], e = i ? -1 : 1; return { kind: 5, mode: 'float', s, s1: s + 110, d0: -80 * e, d1: 66 * e, yaw: 1.1 * e, a: s - 300, b: s + 60, H: 34, sc: 1.5, c: [1.6, .4, 1.4] }; }); }, fw: true, bal: { kind: 5, up: 32 },
+  fw: true,
   wx: { n: 420, cols: [[.6, .8, 1.2], [.8, .7, 1.2], [.7, 1, 1.2]], fall: 9, sway: .3, size: [.022, .02], shape: 1, st: .035, lit: .8, wind: [1.5, 0, .5] },
   build: [buildNeonStreet, buildNeonArcade, buildSkyway, buildSpin, buildNeonCanal, buildNeonFinal], again: { '#2': [buildNeonStreet, buildSkyway, buildNeonArcade, buildNeonCanal], '#3': [buildSkyway] }, floor: 'land',
   ...roads([
@@ -3480,7 +3476,7 @@ MAPS.push({
   },
   orbs0() { const sun = orb(300, -.7, .74, { c: [3.3, 3.2, 2.7], r: .03 }), F = Track.FINISH - 300, moon = orb(F, .26, .34, { c: [.95, 1, .9], r: .07, star: 1 }); return [sun, moon]; }, light(z) { return this.orbs[z.night ? 1 : 0]; },
   show0: [['camp', 150, 0], ['wild', 330, 1], ['rope', 420, 2], ['temple', 120, 0], ['falls', 380, 3], ['rope#2', 420, 1], ['final', 420, 2], ['temple#2', 300, 0]],
-  get whales() { return [['falls', 500, 1], ['falls#2', 480, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 0, mode: 'float', s, s1: s + 110, d0: 120, d1: -40, yaw: -1.1, a: s - 320, b: s + 60, H: 34, sc: 1.5, c: [.6, 1.4, 1.2] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 260, cols: [[1.2, 1.5, .5], [.6, 1.4, .8], [1.4, 1.2, .4]], fall: -.3, sway: 1.8, size: [.05, .05], shape: 3, st: .01, lit: 1.4, wind: [.4, 0, .3] },
   build: [buildCamp, buildWilds, buildRope, buildTemple, buildVault, buildFalls, buildRuinFinal], again: { '#2': [buildWilds, buildTemple, buildRope, buildVault, buildFalls] }, floor: 'water', dry: s => inZone(s, 'vault', 10, 40) || inZone(s, 'wild', 200, 260) || inZone(s, 'temple', 60, 300),
   ...roads([
@@ -3560,7 +3556,7 @@ MAPS.push({
   },
   orbs0() { const sun = orb(300, .8, .8, { c: [3.6, 3.5, 3.1], r: .035 }), F = Track.FINISH - 300, g = orb(F, -.18, .11, { c: [3.8, 2.4, 1.2], r: .06, low: .4 }), moon = orb(Track.zs('ring#2') + 200, .3, .4, { c: [.95, .97, 1.05], r: .08, star: 1 }); return [sun, g, moon]; }, light(z) { return this.orbs[z.night ? 2 : z.key.endsWith('2') || z.name === 'final' ? 1 : 0]; },
   show0: [['port', 150, 0], ['span', 330, 1], ['ring', 60, 2], ['gale', 260, 0], ['isle', 300, 3], ['ring#2', 420, 1], ['final', 420, 2], ['span#2', 500, 0]],
-  get whales() { return [['span', 620, 1], ['ring#2', 700, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 1, mode: 'float', s, s1: s + 120, d0: -110 * e, d1: 80 * e, yaw: 1.1 * e, a: s - 340, b: s + 80, H: 32, sc: 1.9, c: [1.2, 1.3, 1.5] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 240, cols: [[1, 1, 1], [1, .95, .8], [.8, .9, 1]], fall: .3, sway: 2, size: [.06, .06], shape: 1, st: .01, lit: 1.1, wind: [4, 0, 2] },
   build: [buildSkyPort, buildSkyIsle, buildSpan, buildGale, buildRainbow, buildStorm, buildSkyFinal], again: { '#2': [buildSkyIsle, buildSpan, buildGale, buildRainbow] }, floor: 'land',
   ...roads([
@@ -3643,7 +3639,7 @@ MAPS.push({
   },
   orbs0() { for (const v of Track.zones) v.rp = cutsIn(v)[0]; const F = Track.FINISH - 300, sun = orb(300, -.9, .62, { c: [3.5, 3.1, 2.5], r: .03 }), low = { ...sun, ...orb(Track.zs('pass#2') + 400, .3, .12, { c: [3.8, 2.0, .8], r: .055, low: .4 }), light: sun.light }, moon = orb(F, -.22, .26, { c: [1.1, .98, .76], r: .10, star: 1 }); return [sun, low, moon]; }, light(z) { return this.orbs[z.night ? 2 : z.name === 'reed' || z.key === 'pass#2' ? 1 : 0]; },
   show0: [['farm', 150, 0], ['pass', 420, 1], ['templ', 300, 2], ['dam', 260, 3], ['rail', 380, 0], ['reed', 500, 1], ['final', 420, 2], ['reed#2', 460, 0]],
-  get whales() { return [['dam', 420, 0], ['reed#2', 420, 3]].map(([k, o, kind], i) => { const s = Track.zs(k) + o; return { kind, mode: 'float', s, s1: s + 110, d0: -96, d1: 54, yaw: 1.1, a: s - 330, b: s + 60, H: 34, sc: 1.6, c: [1.4, .9, .5] }; }); }, fw: true, bal: null,
+  fw: true,
   wx: { n: 380, cols: [[1, .35, .12], [1, .6, .14], [1, .82, .22], [.86, .2, .12]], fall: 1.2, sway: 2.8, size: [.17, .14], shape: 2, lit: 1, wind: [1.8, 0, 1] },
   build: [buildFarm, buildPass, buildSansa, buildDam, buildRail, buildReed, buildFallFinal], again: { '#2': [buildPass, buildFarm, buildSansa, buildRail, buildReed] }, floor: 'land',
   ...roads([
@@ -3748,7 +3744,7 @@ MAPS.push({
   },
   orbs0() { for (const v of Track.zones) v.rp = cutsIn(v)[0]; const F = Track.FINISH - 300, sun = orb(300, -.8, .82, { c: [3.6, 3.3, 2.7], r: .032 }), moon = orb(Track.zs('kopje#2') + 100, .3, .34, { c: [1.0, 1.0, .95], r: .075, star: 1 }), rise = orb(F, -.06, .10, { c: [4.2, 2.3, 1.0], r: .13, low: .4 }); return [sun, moon, rise]; }, light(z) { return this.orbs[z.night ? 1 : z.key === 'plain#2' || z.name === 'final' ? 2 : 0]; },
   show0: [['plain', 420, 0], ['camp', 150, 1], ['baob', 220, 2], ['river', 260, 3], ['falls', 330, 1], ['kopje', 300, 0], ['final', 420, 2], ['baob#2', 330, 0]],
-  get whales() { return [['falls', 560, 1], ['plain#2', 760, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 0, mode: 'float', s, s1: s + 120, d0: -110 * e, d1: 60 * e, yaw: 1.1 * e, a: s - 340, b: s + 70, H: 34, sc: 1.7, c: [1.6, .9, .4] }; }); }, fw: true, bal: null,
+  fw: true,
   wx: { n: 260, cols: [[1.4, 1.0, .5], [1.2, .8, .4], [1.5, 1.2, .7]], fall: -.1, sway: 1.6, size: [.05, .05], shape: 3, st: .01, lit: 1.2, wind: [2.2, 0, 1] },
   build: [buildSafari, buildPlain, buildBaobab, buildRiverS, buildKopje, buildGreatFalls, buildSavFinal], again: { '#2': [buildBaobab, buildKopje, buildRiverS, buildPlain] }, floor: 'land', dry: s => !inZone(s, 'river', 150, 150),
   ...roads([
@@ -3861,7 +3857,7 @@ MAPS.push({
   },
   orbs0() { const F = Track.FINISH - 300; return [orb(300, -.35, .16, { c: [1.3, .92, .66], r: .075, star: 1 }), orb(F, .24, .32, { c: [.95, .97, 1.05], r: .07, star: 1 })]; }, light(z) { return this.orbs[z.name === 'final' || z.key.endsWith('#2') ? 1 : 0]; },
   show0: [['line', 90, 0], ['gate', 150, 1], ['melt', 300, 2], ['ware', 380, 0], ['test', 300, 1], ['roof', 330, 3], ['final', 420, 2], ['line#2', 360, 1]],
-  get whales() { return [['roof', 560, 1], ['roof#2', 560, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 1, mode: 'float', s, s1: s + 110, d0: 110 * e, d1: -60 * e, yaw: -1.1 * e, a: s - 320, b: s + 60, H: 34, sc: 1.6, c: [.5, 1.3, 1.6] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 300, cols: [[2.4, 1.1, .25], [2.2, .7, .15], [2.6, 1.6, .5]], fall: -1.1, sway: 1.8, size: [.05, .05], shape: 3, st: .02, lit: 2, wind: [.6, 0, .4] },
   build: [buildDockyard, buildLine, buildMelt, buildStore, buildTestLab, buildRoofs, buildFacFinal], again: { '#2': [buildMelt, buildLine, buildTestLab, buildRoofs] }, floor: 'land', dry: s => ['line', 'melt', 'ware'].includes(Track.z(s).name),
   ...roads([
@@ -3979,7 +3975,7 @@ MAPS.push({
   },
   orbs0() { for (const v of Track.zones) if (v.name === 'climb') v.rp = cutsIn(v)[0]; for (const v of Track.zones) if (v.name === 'tulip') v.yb = Track.y(v.s0 + 60); const sun = orb(300, .8, .78, { c: [3.5, 3.4, 3.0], r: .032 }), g = orb(Track.zs('tulip#2') + 300, -.16, .12, { c: [3.9, 2.3, 1.1], r: .06, low: .4 }), moon = orb(Track.FINISH - 300, .24, .3, { c: [1, 1, .94], r: .08, star: 1 }); return [sun, g, moon]; }, light(z) { return this.orbs[z.night ? 2 : z.key.endsWith('#2') ? 1 : 0]; },
   show0: [['tulip', 330, 0], ['town', 150, 1], ['climb', 240, 2], ['span2', 260, 3], ['keep', 60, 1], ['vine', 420, 0], ['final', 420, 2], ['tulip#2', 420, 0]],
-  get whales() { return [['span2', 560, -1], ['tulip#2', 560, 1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 0, mode: 'float', s, s1: s + 110, d0: -100 * e, d1: 60 * e, yaw: 1.1 * e, a: s - 330, b: s + 60, H: 34, sc: 1.6, c: [1.5, .8, 1.0] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 280, cols: [[1, .42, .5], [1, .82, .3], [1, .7, .86], [1, 1, 1]], fall: 1.0, sway: 2.4, size: [.12, .10], shape: 2, lit: 1, wind: [1.4, 0, .8] },
   build: [buildTownC, buildTulip, buildVine, buildStoneBridge, buildClimb, buildKeep, buildGreat, buildCastleFinal], again: { '#2': [buildClimb, buildTulip, buildVine, buildTownC, buildStoneBridge, buildKeep, buildGreat] }, floor: 'land',
   ...roads([
@@ -4085,7 +4081,7 @@ MAPS.push({
   },
   orbs0() { for (const z of Track.zones) if (z.name === 'tower') z.gy = Track.y(z.s0 + 2) - .3; const sun = orb(300, -.8, .8, { c: [3.6, 3.5, 3.1], r: .03 }), g = orb(Track.zs('runway#2') + 500, -.10, .09, { c: [4.0, 2.3, 1.0], r: .07, low: .4 }), moon = orb(Track.FINISH - 300, .24, .32, { c: [1, 1, 1.02], r: .075, star: 1 }); return [sun, g, moon]; }, light(z) { return this.orbs[z.night ? 2 : z.key === 'runway#2' || z.key === 'cargo' ? 1 : 0]; },
   show0: [['runway', 700, 0], ['apron', 150, 1], ['tower', 430, 2], ['cargo', 200, 3], ['taxi', 300, 0], ['hangar', 60, 1], ['final', 420, 2], ['tower#2', 600, 2]],
-  get whales() { return [['taxi', 560, 1], ['runway#2', 700, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 1, mode: 'float', s, s1: s + 120, d0: -110 * e, d1: 70 * e, yaw: 1.1 * e, a: s - 330, b: s + 70, H: 36, sc: 1.7, c: [.6, 1.2, 1.7] }; }); }, fw: true, bal: null,
+  fw: true,
   wx: { n: 60, cols: [[1, 1, 1]], fall: .2, sway: 1, size: [.04, .04], shape: 1, st: .01, lit: 1, wind: [3, 0, 1] },
   build: [buildApron, buildRunway, buildTaxi, buildHangar, buildCtlTower, buildCargoA, buildAirFinal], again: { '#2': [buildRunway, buildTaxi, buildCtlTower, buildHangar, buildCargoA] }, floor: 'land',
   ...roads([
@@ -4185,7 +4181,7 @@ MAPS.push({
   },
   orbs0() { for (const v of Track.zones) { v.rs = cutsIn(v); v.gy = -.3; } const sun = orb(300, .8, .8, { c: [3.4, 3.3, 3.0], r: .03 }), moon = orb(Track.FINISH - 300, -.24, .3, { c: [1.0, .98, .84], r: .10, star: 1 }); return [sun, moon]; }, light(z) { return this.orbs[z.night ? 1 : 0]; },
   show0: [['mat', 150, 0], ['track', 60, 1], ['block', 180, 0], ['desk', 480, 2], ['quilt', 300, 3], ['shelf', 420, 1], ['final', 420, 2], ['track#2', 420, 1]],
-  get whales() { return [['quilt', 500, 1], ['quilt#2', 560, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 0, mode: 'float', s, s1: s + 110, d0: -90 * e, d1: 60 * e, yaw: 1.1 * e, a: s - 320, b: s + 60, H: 32, sc: 1.6, c: [1.4, .9, 1.2] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 200, cols: [[1, .5, .6], [1, .85, .4], [.5, .8, 1], [.6, 1, .6]], fall: .7, sway: 1.8, size: [.10, .10], shape: 2, lit: 1, wind: [.4, 0, .3] },
   build: [buildPlayMat, buildPlastic, buildBlocks, buildDesk, buildQuilt, buildToyRail, buildShelf, buildToyFinal], again: { '#2': [buildBlocks, buildPlastic, buildQuilt, buildToyRail] }, floor: 'land', dry: () => true,
   ...roads([
@@ -4284,7 +4280,7 @@ MAPS.push({
   },
   orbs0() { for (const v of Track.zones) { v.rp = cutsIn(v)[0]; v.gy = v.name === 'ice' ? Track.y(v.s0 + 2) - .3 : -1; } const sun = orb(300, -.8, .8, { c: [3.4, 3.3, 3.0], r: .032 }), g = orb(Track.zs('choco#2') + 400, .2, .13, { c: [3.8, 2.3, 1.5], r: .065, low: .4 }), moon = orb(Track.FINISH - 300, .22, .3, { c: [1.05, .92, 1.0], r: .10, star: 1 }); return [sun, g, moon]; }, light(z) { return this.orbs[z.night ? 2 : z.key.endsWith('#2') ? 1 : 0]; },
   show0: [['town', 150, 0], ['cotton', 420, 1], ['choco', 260, 2], ['donut', 60, 0], ['ice', 430, 2], ['cake', 240, 3], ['final', 420, 2], ['donut#2', 420, 1]],
-  get whales() { return [['choco', 620, 1], ['cotton#2', 600, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 0, mode: 'float', s, s1: s + 110, d0: -100 * e, d1: 60 * e, yaw: 1.1 * e, a: s - 320, b: s + 60, H: 34, sc: 1.6, c: [1.6, .7, 1.2] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 260, cols: [[1, .5, .7], [1, .85, .4], [.5, .85, 1], [.7, 1, .6], [1, 1, 1]], fall: .9, sway: 1.8, size: [.10, .10], shape: 2, lit: 1.1, wind: [.6, 0, .4] },
   build: [buildCookieTown, buildCotton, buildChoco, buildDonut, buildJelly, buildIceTower, buildCake, buildCandyFinal], again: { '#2': [buildChoco, buildCotton, buildJelly, buildDonut] }, floor: 'land', dry: () => true,
   ...roads([
@@ -4371,7 +4367,7 @@ MAPS.push({
     'express#2': { col: '#5a8ae8', night: 1, pal: { ...SKLN } }, 'gate#2': { col: '#8a7af0', night: 1, chev: { col: 0x9fdcff }, pal: { ...SKLN, m: 0x2c3488 } }, 'river#2': { col: '#3aa8e0', night: 1, chev: { col: 0x9fdcff }, pal: { ...SKLN, m: 0x1f4690, h: 0x6fa4dc, f: .00080 } }
   },
   orbs0() { const s0 = Track.zs('river') + 400, h0 = Track.h(s0) + .10, sun = orb(s0, .10, .16, { c: [4.4, 2.5, 1.1], r: .05, low: .6, glow: new V3(Math.sin(h0), .07, -Math.cos(h0)).normalize() }), moon = orb(Track.zs('river#2') + 400, -.24, .40, { c: [.95, 1.0, 1.1], r: .05, star: 1 }); moon.glow = new V3(Math.sin(h0), .05, -Math.cos(h0)).normalize(); return [sun, moon]; }, light(z) { return this.orbs[z.night ? 1 : 0]; },
-  show0: [['grand', 150, 0], ['express', 420, 1], ['crown', 480, 2], ['river', 300, 3], ['gate', 300, 0], ['express#2', 500, 1], ['river#2', 300, 2], ['final', 420, 1]], whale: null, fw: true, bal: { kind: 1 },
+  show0: [['grand', 150, 0], ['express', 420, 1], ['crown', 480, 2], ['river', 300, 3], ['gate', 300, 0], ['express#2', 500, 1], ['river#2', 300, 2], ['final', 420, 1]], fw: true,
   wx: { n: 120, cols: [[1, .9, .7], [.8, .9, 1]], fall: .2, sway: 1.4, size: [.02, .02], shape: 1, st: .02, lit: .9, wind: [4, 0, 2] },
   build: [buildGrand, buildExpress, buildGate, buildRiverG, buildCrown, buildGpFinal, buildSZ], again: { '#2': [buildExpress, buildGate, buildRiverG] }, 
   floor: 'water', dry: s => { const z = Track.z(s), n = Track.z(s + 700); return z.name !== 'river' && n.name !== 'river'; },
@@ -4402,18 +4398,12 @@ function stiltShop(s, side, off, o = {}) {
 }
 // 등을 매단 작은 배
 function lampBoat(s, side, off, k = 1) { if (spot(s, side, off, R0() * 6, 0) < 3) return; mat('planks', pk([0x9a6a48, 0x5a7a80, 0xa84a3a])); spineTube([[.5 * k, 3.6 * k, .1], [.2 * k, 2.4 * k, .8 * k], [.1 * k, 0, 1.0 * k], [.25 * k, -2.4 * k, .7 * k], [.8 * k, -3.8 * k, .08]], 8, 2, 1.1, .2); mat('stripe', pk([0xffffff, 0xffd890, 0xa8f0e8]), .6); quad([-.9 * k, 2.3 * k, -1.4 * k], [.9 * k, 2.3 * k, -1.4 * k], [.9 * k, 2.3 * k, 1.5 * k], [-.9 * k, 2.3 * k, 1.5 * k], 0, 0, 1.4, 1, 0, 1, 0); mat('planks', 0x5a4434); for (const x of [-.8, .8]) for (const z of [-1.3, 1.4]) box(x * k - .05, x * k + .05, .5 * k, 2.3 * k, z * k - .05, z * k + .05, .3); for (const z of [-1.5, 0, 1.6]) { mat('lantern', 0xffffff, 2.2); ball(0, 1.9 * k, z * k, .28 * k, 8, 6, .34 * k); glow(0, 1.9 * k, z * k, 5, 0xffa050); } }
-// 빛으로 그린 고래: 길 위를 가로질러 뛰어오른다
-function neonWhale(s, c = 0x38f0d0, e = 1) {
-  place(s, 0); const L = (P, col, w = .34) => { mat('plain', col, 4.4, 0, 1); for (let i = 0; i < P.length - 1; i++) beam(P[i][0] * e, P[i][1], 0, P[i + 1][0] * e, P[i + 1][1], 0, w); for (let i = 0; i < P.length; i += 2) glow(P[i][0] * e, P[i][1], -.4, 6, col); };
-  L([[-17, 13.5], [-15.6, 16.6], [-10, 19.3], [-2, 20.2], [6, 19.0], [12, 17.2], [16.5, 17.8], [20, 21], [24.5, 22]], c); L([[24.5, 22], [21, 18.8], [23.2, 15.4], [18, 15.6], [12, 13.8], [4, 11.6], [-5, 10.4], [-12, 10.8], [-17, 13.5]], c); L([[-5, 10.6], [-1, 6.9], [2.8, 7.6], [.4, 11]], c, .26); for (let i = 0; i < 4; i++) L([[-15.4 + i * .6, 12.8 - i * .5], [-8, 11.9 - i * .28], [0 + i, 12.0 - i * .12]], 0xff7a3a, .14); L([[-12.6, 15.4], [-12.0, 15.7], [-11.5, 15.3]], 0xffffff, .3); L([[-8, 19.8], [-9, 23], [-12, 24.4]], 0x4fc8ff, .2); L([[-7.4, 19.9], [-6.4, 23.4], [-3.6, 24.6]], 0x4fc8ff, .2);
-  mat('metal', 0x2c4048); for (const [x, y] of [[-14, 12], [16, 15.4]]) for (const q of [-.5, .5]) beam(x * e + q, -2.6, .3, x * e, y, .3, .3); 
-}
 /* 빛 줄을 두른 컨테이너 더미: z 방향으로 놓인 n 칸, 높이 1~m */
 function neonStack(s, side, off, n, m) { const L = 12.6; if (spot(s, side, off + 1.4, 0, 0) < 1) return; const y0 = -SEA_Y; mat('yard', 0x8a9ca4); box(-1.8, 4.2, -2.5, y0 + .1, -n * L / 2 - .6, n * L / 2 + .6, .12); for (let i = 0; i < n; i++) { const h = ri(Math.max(2, m - 2), m), z = (i - (n - 1) / 2) * L; for (const x of side > 0 ? [0, 2.6] : [2.6, 0]) for (let y = 0; y < h; y++) container(x, y0 + .1 + y * 2.62, z, 0, pk(BOXC)); if (R0() < .55) neonBox(-1.3, 3.9, y0 + .1, y0 + .1 + h * 2.62, z - 6.15, z + 6.15, nhc()); } }
 function haulGate(s, c) { crane(s, 0x2c5a68, { load: R0() < .5 ? pk(BOXC) : 0, y: 16 }); place(s, 0); const w = fr.hw + 5; mat('plain', c, 4, 0, 1); for (const x of [-w, w]) for (const z of [-8.9, 8.9]) box(x - .14, x + .14, 1, 34, z - .14, z + .14, 1, 1, 'xXzZ'); for (const z of [-8.9, 8.9]) box(-w, w, 27.6, 27.9, z - .12, z + .12, 1, 1, 'zZyY'); for (const x of [-w, w]) glow(x, 27, 0, 14, c); }
 const bayTowers = (a, b, k = 1) => { for (let s = a + 20; s < b; s += 58 / k) for (const q of [-1, 1]) megaT(s, q, rr(90, 170), rr(18, 30), rr(60, 170), SEA_Y); };
 function buildPierN() {
-  const z = zoneOf('pier'), a = z.s0, b = z.s1; for (const q of [-1, 1]) quay(a, b, q, q < 0 ? 0xff7a3a : 0x38f0d0); along(a + 20, b - 8, 15, 21, (s, q) => { if (Math.abs(s - START_S) > 9 || INST) stiltShop(s, q, rr(2.6, 3.6)); }, [-1]); for (let s = a + 40; s < b; s += 40) yacht(s, Track.hw(s) + rr(5.4, 8), rr(.9, 1.3), 0); for (let s = a + 60; s < b; s += 90) yacht(s, Track.hw(s) + rr(20, 44), rr(1.2, 1.7), 4); along(a, b, 26, 44, (s, q) => lampBoat(s, q, rr(15, 34), rr(.9, 1.4))); if (!INST) arch(START_S + 2, '출발'); neonWhale(a + (INST ? 420 : 250), INST ? 0xff7a3a : 0x38f0d0, INST ? -1 : 1); for (let s = a + 60; s < b; s += 62) garland(s, 8.6, 1.6, { bulbs: [0xffb060, 0x38f0d0, 0xffd24a], size: 3 }); for (const s of [a + 160, a + 560, a + 880]) if (s < b) mast(s, Track.hw(s) + 2.4, 24, 0xd8fff4); bayTowers(a, b);
+  const z = zoneOf('pier'), a = z.s0, b = z.s1; for (const q of [-1, 1]) quay(a, b, q, q < 0 ? 0xff7a3a : 0x38f0d0); along(a + 20, b - 8, 15, 21, (s, q) => { if (Math.abs(s - START_S) > 9 || INST) stiltShop(s, q, rr(2.6, 3.6)); }, [-1]); for (let s = a + 40; s < b; s += 40) yacht(s, Track.hw(s) + rr(5.4, 8), rr(.9, 1.3), 0); for (let s = a + 60; s < b; s += 90) yacht(s, Track.hw(s) + rr(20, 44), rr(1.2, 1.7), 4); along(a, b, 26, 44, (s, q) => lampBoat(s, q, rr(15, 34), rr(.9, 1.4))); if (!INST) arch(START_S + 2, '출발'); for (let s = a + 60; s < b; s += 62) garland(s, 8.6, 1.6, { bulbs: [0xffb060, 0x38f0d0, 0xffd24a], size: 3 }); for (const s of [a + 160, a + 560, a + 880]) if (s < b) mast(s, Track.hw(s) + 2.4, 24, 0xd8fff4); bayTowers(a, b);
 }
 function buildCanalN() {                                       // 집들이 물에서 바로 솟은 수로 마을
   const z = zoneOf('canalz'), a = z.s0, b = z.s1; for (const q of [-1, 1]) quay(a, b, q, q < 0 ? 0x4fc8ff : 0xffd24a); along(a + 4, b - 6, 13, 17, (s, q) => stiltShop(s, q, rr(2.8, 5), { n: ri(1, 3), w: rr(9, 12) })); along(a, b, 20, 34, (s, q) => stiltShop(s, q, rr(20, 34), { n: ri(1, 4), w: rr(10, 15) })); for (let s = a + 34, i = 0; s < b; s += 38, i++) { place(s, 0); const w = fr.hw + 1.7, c = nhc(); let p = null; mat('plain', c, 3.8, 0, 1); for (let j = 0; j <= 10; j++) { const g = j / 10 * Math.PI, v = [Math.cos(g) * w, 5.6 + Math.sin(g) * 3.4, 0]; if (p) beam(...p, ...v, .18); p = v; } for (const x of [-w, w]) { mat('metal', 0x2c4a54); box(x - .13, x + .13, -.4, 5.6, -.13, .13, .3); } for (const x of [-3, 0, 3]) { mat('lantern', 0xffffff, 2.3); ball(x, 7.6 - Math.abs(x) * .16, 0, .46, 9, 6, .56); glow(x, 7.6, 0, 6, 0xffa050); } } bayTowers(a, b, .8);
@@ -4428,7 +4418,7 @@ function buildMoleN() {                                        // 등대 방파�
   const z = zoneOf('mole'), a = z.s0, b = z.s1; for (const q of [-1, 1]) quay(a, b, q, q < 0 ? 0x4fc8ff : 0xff5a8a); along(a, b, 3.2, 5.4, (s, q) => { if (spot(s, q, rr(2.6, 7), R0() * 6, .6) < 1) return; mat('rock', 0x8aa4a8); const r = rr(1, 1.9); for (let i = 0; i < 3; i++) { const g = i / 3 * TAU + R0(); beam(0, r * .7, 0, Math.cos(g) * r * 1.4, 0, Math.sin(g) * r * 1.4, r * .52); } beam(0, r * .6, 0, .1, r * 2, 0, r * .5); });
   const c = Track.curves.filter(q => q.s0 >= a && q.s1 <= b + 20).sort((p, q) => (q.s1 - q.s0) - (p.s1 - p.s0))[0]; if (c) { const m = (c.s0 + c.s1) / 2; lighthouse(m, c.dir, 16); lighthouse(c.s0 - 60, -c.dir, 24); } ship(a + 330, 70, 150, 2, 0x123c48); for (let s = a + 60; s < b; s += 120) yacht(s, (Track.hw(s) + rr(28, 60)) * (R0() < .5 ? -1 : 1), rr(1.1, 1.7), 12); along(a, b, 40, 70, (s, q) => lampBoat(s, q, rr(16, 50), rr(.9, 1.4))); lamps(a, b, { col: 0xd8fff4, h: 8, pole: 0x2c4a54, size: 5 }); bayTowers(a, b, .5);
 }
-function buildNhFinal() { const [a, b, F] = finale({ bulbs: [0x38f0d0, 0xff7a3a, 0xffd24a], lamp: 0xd8fff4, pole: 0x2c4a54, stand: { base: 0x14303a, side: 0x24505c, rc: 0xe0f4f4 } }); for (const q of [-1, 1]) { mat('yard', 0x7c9298); strip(a, b, q, [[.7, .06, 0], [26, .06, 3]], .1, 'up', { ds: 10 }); mat('yard', 0x5c7078); strip(a, b, q, [[26, .06, 0], [26.4, -4, .5]], .1, 'out', { ds: 10 }); } neonWhale(F - 170, 0xff7a3a, -1); haulGate(a + 260, 0x38f0d0); for (let s = a + 60; s < b; s += 70) yacht(s, -(Track.hw(s) + rr(34, 44)), rr(1.1, 1.6), 0); bayTowers(a, b, 1.4); }
+function buildNhFinal() { const [a, b, F] = finale({ bulbs: [0x38f0d0, 0xff7a3a, 0xffd24a], lamp: 0xd8fff4, pole: 0x2c4a54, stand: { base: 0x14303a, side: 0x24505c, rc: 0xe0f4f4 } }); for (const q of [-1, 1]) { mat('yard', 0x7c9298); strip(a, b, q, [[.7, .06, 0], [26, .06, 3]], .1, 'up', { ds: 10 }); mat('yard', 0x5c7078); strip(a, b, q, [[26, .06, 0], [26.4, -4, .5]], .1, 'out', { ds: 10 }); } haulGate(a + 260, 0x38f0d0); for (let s = a + 60; s < b; s += 70) yacht(s, -(Track.hw(s) + rr(34, 44)), rr(1.1, 1.6), 0); bayTowers(a, b, 1.4); }
 const NHP = { ...SKYN, z: 0x021628, m: 0x063c4c, h: 0x1f9a94, g: 0xff8a4a, gk: .55, u: 0x5cb8c4, d: 0x2e5c68, s: 0x9ae8ff, sk: .5, l: 0xffd2a0, lk: 1.5, c: 0x1c6470, ra: 0x052430, rb: 0x14545c, rg: 0xffa858, fa: 0x0c2a32, fb: 0x081e26, f: .0014, w: 1, wx: .5, head: .6, row: 0 };
 MAPS.push({
   id: 'nharbor', name: 'NEON HARBOR', rd: { pier: 'wood', canalz: 'concrete', market: 'wood', stack: 'concrete', mole: 'concrete' }, note: 'S 커브와 되돌이 커브가 쉴 새 없이 이어지는 물 위의 길', kind: '물 위 항구 도시', rec: ['phantom', 'eclipse', 'rnova'], far: 820, sea: -2.7, tight: 1, kb: [15, 13], sb: [26, 22],
@@ -4456,7 +4446,7 @@ MAPS.push({
   },
   orbs0() { return [orb(Track.zs('mole') + 200, .2, .34, { c: [.9, 1.05, 1.0], r: .06, star: 1, low: 0 })]; }, light() { return this.orbs[0]; },
   show0: [['pier', 170, 0], ['market', 200, 1], ['stack', 240, 2], ['canalz', 300, 0], ['mole', 520, 3], ['canalz#2', 300, 1], ['market#2', 400, 2], ['final', 300, 0]],
-  get whales() { return [['mole', 300, 1], ['canalz#2', 460, -1]].map(([k, o, e]) => { const s = Track.zs(k) + o; return { kind: 0, s, a: s - 340, b: s + 40, H: 26, sc: 1.15, c: [.4, 1.6, 1.5] }; }); }, fw: true, bal: { kind: 1, up: 30 },
+  fw: true,
   wx: { n: 170, cols: [[1, .7, .4], [.4, 1, .85]], fall: -.25, sway: 1.8, size: [.02, .03], shape: 3, st: .02, lit: 1.6, wind: [1.2, 0, .6] },
   build: [buildPierN, buildCanalN, buildMarketN, buildStackN, buildMoleN, buildNhFinal, buildSZ], again: { '#2': [buildCanalN, buildStackN, buildMarketN, buildPierN] },
   floor: 'water',
@@ -4568,7 +4558,7 @@ MAPS.push({
   },
   orbs0() { const F = Track.FINISH - 260, rise = orb(260, .30, .15, { c: [3.7, 2.5, 1.4], r: .055, low: .4 }), sun = orb(Track.zs('span') + 200, -.7, .66, { c: [3.5, 3.1, 2.5], r: .03 }), set = orb(Track.zs('bend#2') + 500, .25, .11, { c: [3.8, 1.7, .8], r: .07, low: .5 }), moon = orb(F, -.24, .27, { c: [1.1, .98, .86], r: .09, star: 1 }); return [rise, sun, set, moon]; }, light(z) { return this.orbs[z.night ? 3 : z.name !== z.key ? 2 : z.key === 'rim' ? 0 : 1]; },
   show0: [['rim', 200, 0], ['bend', 260, 1], ['span', 180, 2], ['slot', 420, 3], ['mesa', 300, 0], ['bend#2', 320, 1], ['span#2', 220, 2], ['final', 420, 0]],
-  get whales() { return ['span', 'span#2'].map((k, i) => { const s = Track.zs(k) + [300, 320][i]; return { kind: 0, s, a: s - 236, b: s - 8, H: 47, rev: i, c: [.7, 1.5, 1.4] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 200, cols: [[1, .80, .62], [.95, .66, .52]], fall: .2, sway: 2.0, size: [.03, .035], shape: 1, st: .015, lit: .95, wind: [4, 0, 2] },
   build: [buildRimC, buildBendC, buildSpanC, buildSlotC, buildMesaC, buildCnFinal, buildSZ], again: { '#2': [buildBendC, buildSpanC, buildSlotC, buildRimC] },
   floor: 'water', dry: s => inZone(s, 'slot', 20, 60),
@@ -4668,7 +4658,7 @@ MAPS.push({
   },
   orbs0() { const sun = orb(300, -.8, .48, { c: [2.9, 2.7, 2.3], r: .035 }), noon = orb(Track.zs('ridge') + 200, .55, .40, { c: [3.4, 3.0, 2.3], r: .035 }), set = orb(Track.zs('climb#2') + 700, .25, .13, { c: [3.9, 1.9, .8], r: .065, low: .5 }), moon = orb(Track.FINISH - 260, -.24, .28, { c: [1.0, 1.0, 1.05], r: .075, star: 1 }); return [sun, noon, set, moon]; }, light(z) { return this.orbs[z.night ? 3 : z.name !== z.key ? 2 : z.key === 'foot' || z.key === 'climb' ? 0 : 1]; },
   show0: [['foot', 200, 0], ['climb', 260, 1], ['ridge', 420, 2], ['iron', 200, 3], ['fall', 420, 0], ['ridge#2', 320, 1], ['fall#2', 420, 2], ['final', 420, 0]],
-  get whales() { return ['ridge', 'ridge#2'].map((k, i) => { const s = Track.zs(k) + [900, 700][i], e = i ? -1 : 1; return { kind: 1, mode: 'float', s, s1: s + 120, d0: -110 * e, d1: 80 * e, yaw: 1.1 * e, a: s - 340, b: s + 80, H: 30, sc: 1.9, c: [1.2, 1.3, 1.5] }; }); }, fw: true, bal: { kind: 1 },
+  fw: true,
   wx: { n: 260, cols: [[.9, .9, .95], [1.5, .8, .4]], fall: .6, sway: 1.8, size: [.03, .03], shape: 1, st: .03, lit: 1, wind: [7, 0, 3] },
   build: [buildFootI, buildClimbI, buildRidgeI, buildIronI, buildFallI, buildIrFinal, buildSZ], again: { '#2': [buildClimbI, buildRidgeI, buildFallI] }, floor: 'land',
   ...roads([
@@ -4780,7 +4770,7 @@ MAPS.push({
     'under#2': { col: '#3a78c8', pal: { ...RMQ, wx: .7 } }, 'blvd#2': { col: '#7a7ac8', pal: { ...RMQ } }, 'tube#2': { col: '#e8412f', pal: { ...RMP, z: 0x1c1814, m: 0x40342c, h: 0x7c6450, g: 0, gk: 0, u: 0xa09488, d: 0x786c60, s: 0, sk: 0, l: 0xffe0b0, lk: 1.7, f: .0024, w: .25, wx: 0, head: .8 } }, 'plaza#2': { col: '#e0a05a', pal: { ...RMQ, w: 1.35, lk: 1.6 } }
   },
   orbs0() { return [orb(Track.FINISH - 260, -.22, .30, { c: [.95, 1.0, 1.1], r: .06, star: 1, low: 0 })]; }, light() { return this.orbs[0]; },
-  show0: [['blvd', 170, 0], ['under', 260, 1], ['tube', 460, 2], ['plaza', 240, 3], ['grate', 340, 0], ['blvd#2', 260, 1], ['plaza#2', 300, 2], ['final', 360, 0]], whale: null, fw: true, bal: { kind: 1, up: 30 },
+  show0: [['blvd', 170, 0], ['under', 260, 1], ['tube', 460, 2], ['plaza', 240, 3], ['grate', 340, 0], ['blvd#2', 260, 1], ['plaza#2', 300, 2], ['final', 360, 0]], fw: true,
   wx: { n: 620, cols: [[.70, .82, .95], [.80, .88, .98]], fall: 12, sway: .3, size: [.026, .026], shape: 1, st: .085, lit: 1.25, wind: [2.6, 0, 1] },
   build: [buildBlvd, buildUnderM, buildTubeM, buildPlazaM, buildGrate, buildRmFinal, buildSZ], again: { '#2': [buildUnderM, buildBlvd, buildTubeM, buildPlazaM] }, floor: 'water', dry: s => Track.z(s).name !== 'grate' && Track.z(s + 300).name !== 'grate',
   ...(() => { const R = roads([
@@ -7779,64 +7769,6 @@ const Caps = {
   window(s) { if (!Track.laps) return; this.list.forEach((c, i) => { const f = c.s < s - 40 || c.s > s + Track.L1 * .55; if (f !== !!c.far) { c.far = f; this.put(i); } }); }, reset() { this.list.forEach((c, i) => { if (c.o) [c.s, c.d, c.up] = c.o; else c.o = [c.s, c.d, c.up]; c.on = true; c.mv = 0; this.put(i); }); }
 };
 
-/* ───────── 거대 고래 ───────── 몸통 고리마다 포물선 위에 놓아 휘어지며 뛰어오른다 */
-const WHALE_L = 46, WHALE_S = 1.75;
-function whaleGeo() {
-  const p = [], n = [], u = [], ix = []; const prof = [[0, .02], [.02, .26], [.06, .5], [.13, .74], [.24, .95], [.36, 1], [.48, .93], [.6, .74], [.71, .5], [.81, .29], [.89, .165], [.95, .12], [.985, .09]], S = 20;
-  const R = t => { for (let i = 1; i < prof.length; i++) if (t <= prof[i][0]) { const a = prof[i - 1], b = prof[i], k = (t - a[0]) / (b[0] - a[0]); return lerp(a[1], b[1], k * k * (3 - 2 * k) * .5 + k * .5); } return .09; }, m = 34, W = 5.6;
-  const add = (x, a, b, nx, na, nb, ux, uy) => { p.push(x, a, b); n.push(nx, na, nb); u.push(ux, uy); return p.length / 3 - 1; };
-  for (let i = 0; i <= m; i++) { const t = i / m * .985, r = R(t) * W, dr = (R(Math.min(.985, t + .01)) - R(Math.max(0, t - .01))) / .02 * W / WHALE_L; for (let j = 0; j <= S; j++) { const a = j / S * TAU, c = Math.cos(a), s = Math.sin(a), jaw = s < 0 ? 1.06 + .12 * smooth(.02, .2, t) * (1 - smooth(.3, .5, t)) : .92, tail = smooth(.75, .98, t); const l = Math.hypot(1, dr); add((.5 - t) * WHALE_L, c * r * (1 - tail * .35), s * r * jaw * (1 + tail * .5), dr / l, c / l, s / l, t, s); } }
-  for (let i = 0; i < m; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j; ix.push(a, a + 1, a + S + 2, a, a + S + 2, a + S + 1); }
-  const fin = (pts, th, uu, ub) => { const b0 = p.length / 3; pts.forEach(q => { add(q[0], q[1], q[2], q[3] ? 0 : 0, 0, 1, uu, ub); }); pts.forEach(q => { add(q[0], q[1], q[2] - th, 0, 0, -1, uu, -1); }); const k = pts.length / 2; for (let i = 0; i < k - 1; i++) { const a = b0 + i * 2; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); const b = a + pts.length; ix.push(b, b + 3, b + 1, b, b + 2, b + 3); } };
-  for (const s of [-1, 1]) {
-    const x0 = -.485 * WHALE_L, F = []; for (let i = 0; i <= 8; i++) { const t = i / 8, y = t * 9.2, le = 1.6 - t * 4.2 - Math.sin(t * Math.PI) * -1.0, te = -1.5 - t * 3.6 + (t < .2 ? t * 3 : .6) - Math.sin(t * Math.PI) * .6; F.push([x0 + le, y * s, .15 * Math.sin(t * 3)], [x0 + Math.min(te, le - .15), y * s, .15 * Math.sin(t * 3)]); } fin(F, .35, .97, .6);
-    const Q = []; for (let i = 0; i <= 8; i++) { const t = i / 8, y = 4.4 + t * 11.5, xc = .22 * WHALE_L - t * t * 7.4, w = 2.3 * (1 - t * .72) * (1 + .12 * Math.sin(t * 22)); Q.push([xc + w, y * s, -2.6 - t * 3.6], [xc - w, y * s, -2.6 - t * 3.6 - .1]); } fin(Q, .4, .3, .5);
-  }
-  const D = []; for (let i = 0; i <= 4; i++) { const t = i / 4; D.push([-.17 * WHALE_L - t * 2.2 + (1 - t) * 1.6, -.07, 3.1 + t * 2.2], [-.17 * WHALE_L - t * 2.2 - (1 - t) * 1.9, .07, 3.0 + t * 2.0]); } { const b0 = p.length / 3; D.forEach(q => add(q[0], q[1], q[2], 0, 1, 0, .7, .9)); for (let i = 0; i < 4; i++) { const a = b0 + i * 2; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aN', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setIndex(ix); return g;
-}
-Mat.whale = new THREE.ShaderMaterial({
-  uniforms: { ...pickU(...U_COMMON, 'uAmbU', 'uAmbD', 'uMoonC', 'uMoonD', 'uNoise'), uO: vec(), uDir: vec(1, 0, 0), uP0: { value: 0 }, uCv: { value: .0146 }, uTop: { value: 40 }, uKind: { value: 0 }, uSc: { value: WHALE_S } }, side: THREE.DoubleSide,
-  vertexShader: `attribute vec3 aN; uniform vec3 uO,uDir; uniform float uP0,uCv,uTop,uTime,uSc; varying vec3 vW,vN; varying vec2 vU; varying vec3 vO;
-void main(){ float x=position.x*uSc,a=position.y*uSc,b=position.z*uSc; float tl=smoothstep(.55,1.,uv.x); b+=sin(uTime*2.6)*tl*tl*3.2*uSc; if(uv.x>.29&&uv.x<.31) b+=sin(uTime*1.9+1.)*max(abs(position.y)-4.,0.)*.16*uSc;
-  float p=uP0+x*(uCv>0.?.88:1.); float sl=-2.*uCv*p; float L=1./sqrt(1.+sl*sl); vec3 T=(uDir+vec3(0.,sl,0.))*L; vec3 S=normalize(cross(uDir,vec3(0.,1.,0.))); vec3 Nn=normalize(cross(S,T)); vec3 c=uO+uDir*p+vec3(0.,uTop-uCv*p*p,0.); vW=c+S*a+Nn*b; vN=normalize(T*aN.x+S*aN.y+Nn*aN.z); vU=uv; vO=position; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
-  // uKind: 0 바다(빛나는 줄) 1 풍선 2 흰고래 3 등불 4 용암 5 별자리
-  fragmentShader: GL_COMMON + `uniform vec3 uAmbU,uAmbD,uMoonC,uMoonD; uniform sampler2D uNoise; uniform float uKind; varying vec3 vW,vN; varying vec2 vU; varying vec3 vO;
-bool is(float k){ return abs(uKind-k)<.5; }
-void main(){ vec3 N=normalize(vN),V=normalize(vW-uCam); if(dot(N,V)>0.) N=-N; float belly=smoothstep(.05,-.32,vU.y+(texture2D(uNoise,vO.xy*.03).g-.5)*.35-smoothstep(.45,.8,vU.x)*.5); float gro=smoothstep(.25,.75,abs(fract(vO.y*.72+.5)-.5)*2.)*belly*step(vU.x,.52)*step(.03,vU.x);
-  vec3 top=vec3(.020,.060,.135),bot=vec3(.52,.66,.78); if(is(1.)){ top=vec3(.95,.50,.02); bot=vec3(.95,.93,.88); } else if(is(2.)){ top=vec3(.50,.66,.82); bot=vec3(.93,.96,1.); } else if(is(4.)){ top=vec3(.030,.020,.020); bot=vec3(.06,.03,.025); } else if(is(5.)){ top=vec3(.010,.012,.05); bot=vec3(.03,.03,.10); }
-  vec3 b=mix(top,bot,belly)*(1.-gro*.55); b*=.8+.4*texture2D(uNoise,vO.xz*.05).g; vec3 lit=mix(uAmbD,uAmbU,N.y*.5+.5)+uMoonC*max(dot(N,uMoonD),0.)*(is(0.)?1.6:.8); vec3 c=b*lit; vec3 R=reflect(V,N); float f=pow(max(1.-max(dot(-V,N),0.),0.),4.),nv=max(dot(-V,N),0.); c+=skyCol(R)*(.05+.75*f)*(is(1.)||is(3.)||is(4.)?.3:1.);
-  if(is(0.)||is(2.)){ float st=smoothstep(.10,.0,abs(vU.y-.18-.10*sin(vU.x*21.)))*step(.08,vU.x)*step(vU.x,.86); float dots=smoothstep(.80,.93,sin(vO.x*1.35)*.5+.5)*smoothstep(.16,.03,abs(vU.y-.44+.08*sin(vU.x*13.)))*step(vU.x,.8); c+=(is(0.)?vec3(.08,.85,1.25):vec3(.10,.42,.75))*(st*.95+dots*1.9)*(.75+.25*sin(uTime*4.-vO.x*.3)); }
-  else if(is(3.)){ float rib=smoothstep(.10,.03,abs(fract(vO.x*.42)-.5)*2.-.0),eye=smoothstep(.55,.60,texture2D(uNoise,vO.xz*.045+3.).g); vec3 paper=mix(vec3(.78,.16,.04),vec3(1.25,.62,.18),pow(nv,1.4)); paper=mix(paper,vec3(1.05,.86,.55)*(.55+.6*nv),belly*.8); paper=mix(paper,paper*vec3(.45,.95,1.25),eye*(1.-belly)*.75); c=paper*(1.-.62*rib)*(.92+.08*sin(uTime*2.6+vO.x*.2))*(1.05+.75*pow(nv,2.)); }
-  else if(is(4.)){ float n=texture2D(uNoise,vO.xz*.055+vO.y*.02).g*.6+texture2D(uNoise,vO.xy*.11).b*.4; float cr=smoothstep(.055,.0,abs(n-.5)); float heat=.55+.45*sin(uTime*2.2+vO.x*.25); c+=vec3(3.6,.75,.07)*cr*(.6+heat)+vec3(1.4,.20,.02)*smoothstep(.12,.0,abs(n-.5))*heat+vec3(2.6,.5,.05)*pow(1.-nv,3.); }
-  else if(is(5.)){ float n=texture2D(uNoise,vO.xz*.03+uTime*.006).g,m=texture2D(uNoise,vO.xy*.045-uTime*.004).b; c+=mix(vec3(.05,.10,.55),vec3(.75,.10,.62),smoothstep(.35,.7,n))*smoothstep(.35,.8,m)*.9; vec3 q=vO*1.9,id=floor(q); float h=fract(sin(dot(id,vec3(12.99,78.23,37.72)))*43758.55); c+=vec3(1.6,1.8,2.4)*step(.965,h)*smoothstep(.36,.05,length(fract(q)-.5))*(.6+.6*sin(uTime*3.+h*900.)); c+=vec3(.35,.75,2.2)*pow(1.-nv,2.4)*1.5; }
-  float ey=length(vec2(vO.x-(.5-.115)*${WHALE_L.toFixed(1)},vO.z+.55)); if(ey<.62&&abs(vO.y)>2.5) c=mix(vec3(.01),vec3(1.4),smoothstep(.17,.12,length(vec2(vO.x-(.5-.115)*${WHALE_L.toFixed(1)}-.15,vO.z+.35)))); gl_FragColor=vec4(addFog(c,vW),1.); }`
-});
-/* 맵마다 한 번씩 나오는 고래. leap = 물·눈·용암에서 뛰어올라 도로를 넘는다, float = 도로 위를 천천히 헤엄친다
-   MAP.whale: {kind, mode, s 넘는 자리, a·b 플레이어가 이 사이를 지날 때, H 높이, sc 크기, lv 수면 높이, c 튀는 색, side 옆 치우침, s1 헤엄쳐 갈 거리} */
-const Whale = {
-  m: null, bal: null, init() {
-    const g = whaleGeo(); this.m = new THREE.Mesh(g, Mat.whale); this.m.frustumCulled = false; this.m.renderOrder = .7; scene.add(this.m);
-    const bm = Mat.whale.clone(); bm.uniforms = { ...Mat.whale.uniforms, uO: vec(), uDir: vec(), uP0: { value: 0 }, uCv: { value: 0 }, uTop: { value: 0 }, uKind: { value: 1 }, uSc: { value: .62 } }; CLONES.push(bm); this.bal = new THREE.Mesh(g, bm); this.bal.frustumCulled = false; this.bal.renderOrder = .7; scene.add(this.bal);
-  },
-  // 긴 맵에서는 여러 번 나온다(MAP.whales). at(s) 가 다음에 나올 것을 고른다
-  at(s) { let k = this.L.findIndex(w => s < w.b + (w.b - w.a) * .36); if (k < 0) k = this.L.length - 1; if (k !== this.k) this.pick(k); },
-  load() { this.L = MAP.whales || (MAP.whale ? [MAP.whale] : []); this.pick(this.L.length ? 0 : -1); this.sign(); },
-  pick(k) {
-    this.k = k; const w = this.w = this.L[k], u = Mat.whale.uniforms; this.a = w ? w.a : 1e9; this.b = w ? w.b : 1e9; this.on = false; u.uKind.value = w ? w.kind : 0; u.uSc.value = w && w.sc || WHALE_S;
-    if (w && w.mode !== 'float') { const h = Track.h(w.s); Track.pos(w.s, w.side || 0, 0, tp); this.o = { ...tp }; this.lv = w.lv !== undefined ? tp.y + w.lv : SEA_Y; u.uO.value.set(tp.x, tp.y, tp.z); const q = w.rev ? -1 : 1; u.uDir.value.set(Math.cos(h) * .985 * q, 0, Math.sin(h) * .985 * q).add(new V3(Math.sin(h) * -.17, 0, Math.cos(h) * .17)).normalize(); u.uTop.value = w.H; u.uCv.value = .0118; }
-  },
-  sign() {
-    this.bl = MAP.bal === undefined ? { kind: 1 } : MAP.bal; const F = Track.FINISH + 46, q = Track.h(F), v = this.bal.material.uniforms; if (this.bl) { Track.pos(F, -3, this.bl.up || 33, tp); v.uO.value.set(tp.x, tp.y, tp.z); v.uDir.value.set(-Math.sin(q + .7), 0, Math.cos(q + .7)); v.uKind.value = this.bl.kind; }
-  },
-  step(s, dt) {
-    if (this.L.length > 1) this.at(s); this.bal.visible = !!this.bl && s > Track.FINISH - 900; this.bal.material.uniforms.uTop.value = Math.sin(U.uTime.value * .8) * 1.2; const w = this.w, t = (s - this.a) / (this.b - this.a), fl = w && w.mode === 'float', on = !!w && t > 0 && t < (fl ? 1.35 : 1.12); this.m.visible = on; if (!on) return; const u = Mat.whale.uniforms, D = u.uDir.value;
-    if (fl) { const q = lerp(w.s, w.s1, t), d = lerp(w.d0, w.d1, t), h = Track.h(q) + (w.yaw || 0), T = U.uTime.value; Track.pos(q, d, 0, tp); const Y = Track.y(q) + w.H + Math.sin(T * .7) * 1.6; u.uO.value.set(tp.x, Y, tp.z); D.set(Math.sin(h), 0, -Math.cos(h)); u.uP0.value = 0; u.uCv.value = .0012 + .0016 * Math.sin(T * .9); u.uTop.value = 0; if (Math.random() < dt * 40) Part.add(tp.x + rnd(14), Y + rnd(6), tp.z + rnd(14), rnd(2), rnd(-2, 1), rnd(2), { size: rnd(.2, .7), life: rnd(.8, 1.8), r: w.c[0], g: w.c[1], b: w.c[2], t: 2 }); return; }
-    const p0 = lerp(-132, 132, t), H = w.H, c = w.c || [.72, .86, 1], lava = w.kind === 4; u.uP0.value = p0;
-    const water = (p, n, k) => { for (let i = 0; i < n; i++) Part.add(this.o.x + D.x * p + rnd(7), this.lv + rnd(0, 6), this.o.z + D.z * p + rnd(7), rnd(9), rnd(14, 40) * k, rnd(9), { size: rnd(1.6, 4.6) * (lava ? .5 : 1), grow: lava ? 0 : 4, life: rnd(.8, 1.7), grav: 17, r: c[0], g: c[1], b: c[2], a: .5, t: lava ? 2 : 1 }); }, e = w.e || 84; if (p0 > -e - 44 && p0 < -e + 44) water(-e, 4, 1); if (p0 > e - 44 && p0 < e + 48) water(e, 4, .9);
-    for (let i = 0; i < 2; i++) { const x = rnd(-38, 34), p = p0 + x * .88; Part.add(this.o.x + D.x * p + rnd(5), this.o.y + H - .0118 * p * p - 7, this.o.z + D.z * p + rnd(3), D.x * 20 + rnd(3), rnd(4), D.z * 20 + rnd(3), { size: rnd(.2, .5), st: .03, life: rnd(.7, 1.3), grav: 15, r: lava ? 4 : .7, g: lava ? 1.2 : 1.1, b: lava ? .2 : 1.5, t: 0 }); }
-  }
-};
 /* 바람 줄기와 날씨 */
 const Air = {
   init() {
@@ -8343,14 +8275,12 @@ Mat.shield = new THREE.ShaderMaterial({
 const Items = {
   init() {
     const s = this.sh = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 3), Mat.shield); s.frustumCulled = false; s.matrixAutoUpdate = false; s.renderOrder = 9.55; s.visible = false; scene.add(s);
-    const m = Mat.whale.clone(); m.uniforms = { ...Mat.whale.uniforms, uO: vec(), uDir: vec(0, 0, -1), uP0: { value: 0 }, uCv: { value: .001 }, uTop: { value: 0 }, uKind: { value: 0 }, uSc: { value: .56 } }; CLONES.push(m); this.w = new THREE.Mesh(Whale.m.geometry, m); this.w.frustumCulled = false; this.w.renderOrder = .7; this.w.visible = false; scene.add(this.w); this.k = 0; this.g = 0;
+    this.k = 0;
   },
   // 차 자세에 맞춰 보호막을 씌운다
   follow(c, P, X, Y, Z) { const B = Cars.ob[c.i].B, e = this.sh.matrix.elements, w = 1.62 * B.sw, h = Math.max(1.35, B.h * .78), l = B.len * .62, y = B.h * .42; e[0] = X.x * w; e[1] = X.y * w; e[2] = X.z * w; e[4] = Y.x * h; e[5] = Y.y * h; e[6] = Y.z * h; e[8] = Z.x * l; e[9] = Z.y * l; e[10] = Z.z * l; e[12] = P.x + Y.x * y; e[13] = P.y + Y.y * y; e[14] = P.z + Y.z * y; this.sh.matrixWorldNeedsUpdate = true; },
   step(p, cars, dt) {
     const live = G.mode === 'race' || G.mode === 'finish' || G.mode === 'pause', on = live && p.shT > 0; this.k = damp(this.k, on ? p.shT < 1.4 ? .45 + .55 * Math.abs(Math.sin(p.shT * 9)) : 1 : 0, on ? 9 : 12, dt); Mat.shield.uniforms.uK.value = this.k; this.sh.visible = this.k > .02;
-    // 앞장서는 고래
-    this.g = damp(this.g, live && p.wavT > 0 ? 1 : 0, 3.2, dt); const w = this.w; w.visible = this.g > .03; if (w.visible) { const s = p.s + 14 + this.g * 20, d = p.d * .45, T = U.uTime.value, h = Track.h(s), u = w.material.uniforms; Track.pos(s, d, 0, tp); const y = Track.y(s) - 1.2 + this.g * 4.6 + Math.sin(T * 3.4) * .6; u.uO.value.set(tp.x, y, tp.z); u.uDir.value.set(Math.sin(h), 0, -Math.cos(h)); u.uCv.value = .004 + .006 * Math.sin(T * 3.4 + 1.6); const c = Math.cos(h), n = Math.sin(h), vx = n * p.v, vz = -c * p.v; for (let i = 0; i < 6; i++) { const q = i & 1 ? 1 : -1, a = rnd(-15, 4); Part.add(tp.x + c * q * rnd(2.4, 5) + n * a, Track.y(s) + .2, tp.z + n * q * rnd(2.4, 5) - c * a, vx * .92 + c * q * rnd(3, 9), rnd(5, 14), vz * .92 + n * q * rnd(3, 9), { size: rnd(.35, 1), grow: 1.8, life: rnd(.35, .75), grav: 20, r: .62, g: .88, b: 1.08, a: .6, t: 1 }); } }
     // 느려진 차에 튀는 전기, 자석 빛
     for (const c of cars) if (c.slowT > 0 && Math.random() < dt * 26) Part.add(c.px + rnd(1), c.py + rnd(.2, 1.3), c.pz + rnd(1), rnd(5), rnd(1, 6), rnd(5), { size: .07, st: .05, life: rnd(.08, .2), r: 3.4, g: 4, b: 1, t: 0 });
     if (live && p.magT > 0 && Math.random() < dt * 40) { const a = rnd(Math.PI), r = rnd(2.2, 3.6), h = Track.h(p.s); Part.add(p.px + Math.cos(a) * r, p.py + rnd(.2, 1.8), p.pz + Math.sin(a) * r, -Math.cos(a) * r * 4 + Math.sin(h) * p.v, 0, -Math.sin(a) * r * 4 - Math.cos(h) * p.v, { size: .10, st: .03, life: .22, r: .5, g: 1.8, b: 3.8, t: 0 }); }
@@ -8358,7 +8288,7 @@ const Items = {
   zap(o) { { let x = rnd(2), z = rnd(2); const F = o.v, h = Track.h(o.s), vx = Math.sin(h) * F, vz = -Math.cos(h) * F; for (let i = 0; i < 12; i++) { const y = o.py + 1 + i * 2.6, k = i / 11; Part.add(o.px + x * k, y, o.pz + z * k, vx + rnd(26), -60, vz + rnd(26), { size: .34, st: .055, life: rnd(.16, .36), r: 4.4, g: 4.7, b: 1.7, t: 0 }); x += rnd(1.6); z += rnd(1.6); } } Part.add(o.px, o.py + 1, o.pz, 0, 0, 0, { size: 9, life: .22, r: 1.6, g: 1.9, b: .8, t: 2 }); Fx.sparks({ x: o.px, y: o.py + .8, z: o.pz }, 0, 5, 0, 12, [4, 4.4, 1.4]); },
   ink(p) { const h = Track.h(p.s), n = Math.sin(h), c = Math.cos(h); for (let i = 0; i < 30; i++) Part.add(p.px - n * 2.4 + rnd(1.2), p.py + rnd(.4, 1.2), p.pz + c * 2.4 + rnd(1.2), n * (p.v - rnd(16, 60)) + c * rnd(9), rnd(1, 7), -c * (p.v - rnd(16, 60)) + n * rnd(9), { size: rnd(.5, 1.3), grow: 4.5, life: rnd(.6, 1.3), drag: .8, grav: 5, r: .012, g: .010, b: .03, a: .92, t: 1 }); },
   splat(o) { for (let i = 0; i < 12; i++) Part.add(o.px + rnd(.8), o.py + rnd(.3, 1.4), o.pz + rnd(.8), rnd(8), rnd(2, 8), rnd(8), { size: rnd(.3, .9), grow: 2, life: rnd(.5, 1), grav: 9, r: .012, g: .010, b: .03, a: .9, t: 1 }); },
-  clear() { this.k = this.g = 0; if (this.sh) this.sh.visible = this.w.visible = false; }
+  clear() { this.k = 0; if (this.sh) this.sh.visible = false; }
 };
 
 /* ───────── 주행 물리(도로 좌표계) ─────────
@@ -8508,12 +8438,11 @@ function applyItem(id, p, cars, ev) {
   else if (id === 'mag') p.magT = ITEM.mag.t; else if (id === 'shd') p.shT = ITEM.shd.t;
   else if (id === 'ink') { const q = cars.filter(o => o !== p && !o.fin && !(o.shT > 0) && o.s < p.s && p.s - o.s < 95); if (!q.length) return '바로 뒤에 차가 없습니다'; q.forEach(o => { knock(o, Math.random() < .5 ? -1 : 1); o.hitT = 2; ev('inked', p, o); }); p.st.ko += q.length; }
   else if (id === 'bolt') { let q = cars.filter(o => o !== p && !o.fin && o.s > p.s); if (!q.length) return '앞서가는 차가 없습니다'; if (Co.run) { q = q.sort((a, b) => a.s - b.s).slice(0, 3); Co.tell('z', q.map(o => o.g)); } q.forEach(o => { if (o.shT > 0) return; o.slowT = ITEM.bolt.t; o.boostT = o.boostLv = 0; ev('zapped', p, o); }); }
-  else if (id === 'wave') p.wavT = ITEM.wave.t; ev('item', p, id); return true;
+  ev('item', p, id); return true;
 }
-/* 자석과 고래 파도가 켜져 있는 동안 */
+/* 자석이 켜져 있는 동안 */
 function runItems(p, cars, dt, ev) {
   if (p.magT > 0) for (const q of Caps.list) if (q.on) { const ds = q.s - p.s; if (ds > -14 && ds < 62) { const k = 1 - Math.exp(-dt * (ds < 30 ? 9 : 3.5)); q.d += (p.d - q.d) * k; q.up += (p.y - Track.y(q.s) - Track.forkH(q.s, q.d) + .7 - q.up) * k; if (ds < 0) q.s += (p.s - q.s) * k; q.mv = 1; } }
-  if (p.wavT > 0) for (const o of cars) if (o !== p && !o.fin) { const ds = o.s - p.s; if (ds > 0 && ds < 78 && o.hitT <= 0 && o.safe <= 0 && !(o.shT > 0)) { knock(o, Math.sign(o.d - p.d * .3) || (o.i % 2 ? 1 : -1)); o.d += o.hitDir * .6; p.st.ko++; p.give(20); ev('washed', p, o); } }
 }
 
 /* ───────── 상대 차 운전 ─────────
@@ -8693,7 +8622,7 @@ const ratingOf = s => Math.round((300 + (paceOf(s) + rxOf(s) - 1 + .012 * (s.f.p
 
 const ITEMS = [
   { id: 'can', name: '나이트로 통', price: 120, note: '탱크를 모두 채웁니다' }, { id: 'mag', name: '자석', price: 150, t: 9, note: '9초 동안 캡슐을 끌어당깁니다' }, { id: 'shd', name: '보호막', price: 200, t: 7, note: '7초 동안 벽과 충돌을 막습니다' },
-  { id: 'ink', name: '먹물', price: 220, note: '뒤따르는 차를 미끄러뜨립니다' }, { id: 'bolt', name: '번개', price: 350, t: 3.2, note: '앞선 차를 모두 3초 늦춥니다' }, { id: 'wave', name: '고래 파도', price: 600, t: 5, note: '고래가 5초 동안 앞길을 엽니다' }
+  { id: 'ink', name: '먹물', price: 220, note: '뒤따르는 차를 미끄러뜨립니다' }, { id: 'bolt', name: '번개', price: 350, t: 3.2, note: '앞선 차를 모두 3초 늦춥니다' }
 ], ITEM = Object.fromEntries(ITEMS.map(c => [c.id, c])), SLOTS = 3;
 
 /* 리그: 라운드마다 순위 점수를 쌓고, 종합 3위 안에 들면 다음 리그가 열린다 */
@@ -8918,7 +8847,7 @@ const RSND = {
   volt: { m: [720, 240, 'square'], n: [5, .042, 4600, 9], e: [240, 3840, 'sawtooth', 4], h: [5200, 8200, 5] }, storm: { m: [160, 410, 'sine'], n: [2, .090, 1900, 1.2], e: [310, 930, 'triangle', 3], h: [500, 5200, 1] },
   eclipse: { m: [900, 2600, 'sawtooth'], n: [3, .026, 7000, 4], e: [710, 2840, 'square', 1.5], h: [4200, 8800, 2] }, aurora: { m: [440, 660, 'sine'], n: [3, .085, 3800, 12], e: [659, 1318, 'sine', 1.25], h: [2400, 6400, 9] }
 };
-const FXBUS = { rmove: 'bst', lbReady: 'bst', lbGo: 'bst', lbFar: 'bst', lbWarn: 'bst', lbEnd: 'bst', bend: 'bst', squeal: 'drf', grip: 'drf', edge: 'drf', crowd: 'env', nitro: 'bst', ignite: 'bst', unfold: 'bst', fold: 'bst', burst: 'bst', zap: 'bst', suck: 'bst', gust: 'bst', tick: 'bst', drift: 'drf', lose_: 'drf', chg: 'drf', whale: 'env' };
+const FXBUS = { rmove: 'bst', lbReady: 'bst', lbGo: 'bst', lbFar: 'bst', lbWarn: 'bst', lbEnd: 'bst', bend: 'bst', squeal: 'drf', grip: 'drf', edge: 'drf', crowd: 'env', nitro: 'bst', ignite: 'bst', unfold: 'bst', fold: 'bst', burst: 'bst', zap: 'bst', suck: 'bst', gust: 'bst', tick: 'bst', drift: 'drf', lose_: 'drf', chg: 'drf' };
 const Snd = {
   ac: null, sfxOn: true, musOn: true, ready: false,
   start() {
@@ -8985,7 +8914,7 @@ const Snd = {
       wall() { S.hiss(.28, .42 * p, 'lowpass', 1900, 260); S.tone(120, 48, .22, .36 * p, 'square'); S.tone(1240, 900, .09, .05 * p, 'square'); if (p >= 1) { S.hiss(.42, .30, 'lowpass', 900, 120); S.tone(78, 30, .34, .40, 'triangle'); } }, bump() { S.hiss(.14, .3, 'bandpass', 900, 380); S.tone(150, 70, .13, .28, 'triangle'); }, ko() { S.hiss(.5, .40, 'lowpass', 3600, 240); S.tone(190, 45, .4, .38, 'square'); [523, 784, 1046].forEach((f, i) => S.tone(f, f, .11, .11, 'square', .10 + i * .06)); },
       burst() { S.hiss(.30 + p * .25, .24 + p * .2, 'bandpass', 900, 3600 + p * 1800, .9); S.tone(150, 520 + p * 420, .26 + p * .12, .12 + p * .05, 'sawtooth'); S.tone(78, 40, .30, .26, 'sine'); }, chg() { S.tone(p > 1 ? 1568 : 988, p > 1 ? 2093 : 1175, p > 1 ? .22 : .10, p > 1 ? .15 : .09, 'triangle'); if (p > 1) S.tone(1047, 1047, .22, .08, 'square', .04); },
       lose_() { S.hiss(.42, .34, 'bandpass', 1500, 520, 2.2); S.tone(330, 150, .30, .10, 'sawtooth'); }, pad() { S.tone(300, 1250, .3, .15, 'sawtooth'); S.hiss(.35, .2, 'highpass', 1800, 6500); },
-      pass() { S.hiss(.32, .22, 'bandpass', 1800, 500, 1.4); }, ui() { S.tone(660, 880, .07, .12, 'triangle'); }, whale() { for (const [a, b, d, at] of [[180, 88, 1.5, 0], [240, 330, 1.1, .5], [130, 72, 1.9, 1.1]]) S.tone(a, b, d, .20, 'sine', at); S.hiss(1.8, .34, 'lowpass', 2600, 300); }, drift() { S.hiss(.18, .16, 'bandpass', 2600, 1700, 3); },
+      pass() { S.hiss(.32, .22, 'bandpass', 1800, 500, 1.4); }, ui() { S.tone(660, 880, .07, .12, 'triangle'); }, drift() { S.hiss(.18, .16, 'bandpass', 2600, 1700, 3); },
       win() { [[659, 0], [784, .11], [988, .22], [1319, .33], [1175, .55], [1319, .66]].forEach(([f, a]) => { S.tone(f, f, .3, .14, 'square', a); S.tone(f / 2, f / 2, .3, .12, 'triangle', a); }); }, lose() { [[587, 0], [523, .16], [440, .32]].forEach(([f, a]) => S.tone(f, f, .3, .13, 'triangle', a)); }, boom() { S.tone(70, 32, .5, .3, 'sine'); S.hiss(.7, .14, 'lowpass', 1500, 200); },
       quest() { [[784, 0], [1047, .08], [1319, .16], [1568, .26]].forEach(([f, a]) => { S.tone(f, f, .2, .13, 'triangle', a); S.tone(f * 2, f * 2, .14, .05, 'sine', a); }); },
       buy() { [[988, 0], [1319, .07], [1568, .14], [1976, .21]].forEach(([f, a]) => S.tone(f, f, .16, .12, 'square', a)); S.hiss(.25, .10, 'highpass', 6000, 9000, .8, .2); }, up() { S.hiss(.12, .3, 'bandpass', 2400, 900, 2); S.tone(220, 660, .22, .14, 'sawtooth', .05); S.tone(880, 1320, .16, .12, 'square', .2); }, deny() { S.tone(196, 185, .14, .2, 'square'); S.tone(165, 155, .2, .2, 'square', .13); },
@@ -10413,7 +10342,7 @@ function fixSave(o) {                                         // 빠지거나 �
   const qs = {}; for (const k in obj(s.qs)) if (Array.isArray(s.qs[k])) qs[k] = s.qs[k].filter(q => typeof q === 'string' && QUEST[q.replace('!', '')]).slice(0, 3); s.qs = qs;
   s.game = ['lg', 'gp', 'ta'].includes(s.game) ? s.game : 'free'; s.ta = fixTrial(s.ta, secOk); s.td = fixTrial(s.td, ptOk); s.tm = fixTm(s.tm); s.rr = fixRr(s.rr); if (s.tk !== 'td') s.tk = 'ta'; if (!['off', 'low', 'mid', 'high'].includes(s.gho)) s.gho = 'mid'; s.gp = fixGp(s.gp); s.gpr = fixGpr(s.gpr); s.gpb = fixGpb(s.gpb); s.gpa = fixGpa(s.gpa); s.gps = obj(s.gps); s.nick = typeof s.nick === 'string' ? plain(s.nick) : ''; if (!CAR[s.ccar]) s.ccar = ''; if (!DIFF[s.cod]) s.cod = s.cod === 'none' ? 'none' : 'easy'; s.cof = s.cof !== false; if (!LEAGUE[s.lt]) s.lt = 'coast'; s.tun = tuneOf(s.tun)[0]; if (!CTL[s.ctl]) s.ctl = 'tilt'; if (!SEN0[s.sen]) s.sen = 'mid'; if (!STEER[s.steeringLevel]) s.steeringLevel = SEN0[s.sen]; if (!DRIFT[s.driftMode]) s.driftMode = 'manual'; if (!FPST[s.fpsTarget]) s.fpsTarget = 'auto'; if (!PADT[s.padTilt]) s.padTilt = 'split'; if (!PADW[s.padWheel]) s.padWheel = 'right'; s.kmap = Keys.fix(s.kmap); if (!VIEWS[s.view]) s.view = 'out'; if (!FOVS[s.fpFov]) s.fpFov = 'mid'; for (const k of ['fpSpd', 'fpDr']) if (!ONF[s[k]]) s[k] = 'on'; if (!DZ[s.dz]) s.dz = 'mid'; if (!SM[s.sm]) s.sm = 'mid'; if (!TC[s.tc] || !Number.isFinite(s.tz) || Math.abs(s.tz) > 1.1) { s.tc = 'auto'; s.tz = 0; } s.vib = s.vib !== false; if (!SHK[s.shk]) s.shk = 'mid'; if (!SHK[s.fv]) s.fv = 'mid'; if (!WQS[s.wq]) s.wq = 'high'; { const a = obj(s.wx), b = obj(s.tod); s.wx = {}; s.tod = {}; for (const m of MAPS) { const q = WXMAP[m.id]; if (['rand', 'dyn'].includes(a[m.id]) || q.l[a[m.id]]) s.wx[m.id] = a[m.id]; if (b[m.id] && (q.tod || []).includes(b[m.id])) s.tod[m.id] = b[m.id]; } } { const v = obj(s.vol); s.vol = {}; for (const k in VOLS) s.vol[k] = VOL[v[k]] ? v[k] : 'mid'; } s.pv = s.pv !== false; s.tl = num(s.tl); s.money = Math.round(num(s.money, START_MONEY)); s.earned = num(s.earned); s.t = num(s.t);
   const own = {}; for (const c of CARS) { const q = obj(s.own)[c.id]; if (q) own[c.id] = { u: fixU(c.id, q.u, old ? 2 : 1), p: PAINTS[q.p] && (c.rx || !PAINTS[q.p].own) ? q.p : c.rx ? OWN : 0, g: GLOWS[q.g] && (!GLOWS[q.g].need || s.gpa[GLOWS[q.g].need]) ? q.g : 0, ...Deco.fix(q, { tm: s.tm, rr: s.rr, cup: obj(s.cup) }) }; } if (!own.swift) own.swift = { u: [0, 0, 0, 0, 0], p: PAINTS[s.paint] ? s.paint : 0 }; delete s.paint; s.own = own; s.uni = fixUni(s.uni); if (s.uni.got && !own.apex) own.apex = { u: fixU('apex'), p: OWN, g: 0, ...Deco.fix({}, null) }; else if (!s.uni.got) delete own.apex; if (s.ccar && CAR[s.ccar].uq && !own[s.ccar]) s.ccar = ''; s.dex = fixDex(s.dex, own); if (!own[s.car]) s.car = 'swift';
-  const it = {}; for (const q of ITEMS) it[q.id] = Math.min(99, Math.floor(num(obj(s.it)[q.id]))); s.it = it; s.slot = [...new Set(Array.isArray(s.slot) ? s.slot : [])].filter(q => ITEM[q]).slice(0, SLOTS);
+  const it = {}; for (const q of ITEMS) it[q.id] = Math.min(99, Math.floor(num(obj(s.it)[q.id]))); { const w = Math.min(99, Math.floor(num(obj(s.it).wave))); if (w > 0) s.money = num(s.money) + w * 600; } s.it = it; s.slot = [...new Set(Array.isArray(s.slot) ? s.slot : [])].filter(q => ITEM[q]).slice(0, SLOTS);
   const lg = {}, cup = {}; for (const L of LEAGUES) { const q = obj(s.lg)[L.id], b = obj(s.cup)[L.id]; if (q && q.r > 0 && q.r < L.maps.length && Array.isArray(q.pts) && q.pts.length === 8) { lg[L.id] = { r: Math.floor(q.r), pts: q.pts.map(v => num(v)) }; const f = Crew.fix(q.f); if (f) lg[L.id].f = f; } if (b >= 1 && b <= 8) cup[L.id] = Math.floor(b); } s.lg = lg; s.cup = cup; if (cup.whale !== 1) for (const k in own) if (PAINTS[own[k].p].gold) own[k].p = 0; return s;
 }
 { let o = {}; try { o = JSON.parse(localStorage.getItem(SAVE) || '{}') || {}; } catch (e) {} Object.assign(save, fixSave(o)); }
@@ -10510,7 +10439,7 @@ const Hud = {
     let a = p.as > .42 ? 's' : p.ac > .42 ? 'c' : ''; if (p.sp.tr.ad) { if (p.adR > .2 && !p.drift) a = 'c r'; else if (!a && Track.z(p.s).grip < .96) a = 'c w'; } if (a !== this.aes) { this.aes = a; e.ae.className = a; txt(e.at, { s: '저항 감소', c: '접지 강화', 'c r': '접지 회복', 'c w': '젖은 길 보정' }[a] || '에어로'); }
   },
   setItems() { const b = $('#its'); b.replaceChildren(...G.it.map((id, i) => { const n = document.createElement('button'); n.type = 'button'; n.className = 'it'; n.setAttribute('aria-label', ITEM[id].name + ' 쓰기'); n.innerHTML = ico(id) + `<i></i><kbd>${Keys.hint('i' + (i + 1))}</kbd>`; n.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); useItem(i); }); n.onclick = e => { if (e.detail === 0) useItem(i); }; return n; })); },
-  items(p) { [...$('#its').children].forEach((n, i) => { const id = G.it[i], T = { mag: p.magT, shd: p.shT, wave: p.wavT, bolt: G.zapT || 0 }[id] || 0, used = !!G.used[i], k = used && T > 0 ? T / ITEM[id].t : 0, q = Math.round(k * 50) / 50; if (n._q !== q || n._u !== used) { n._q = q; n._u = used; n.children[1].style.transform = `scaleX(${q})`; n.classList.toggle('run', q > 0); n.classList.toggle('off', used && q <= 0); } }); },
+  items(p) { [...$('#its').children].forEach((n, i) => { const id = G.it[i], T = { mag: p.magT, shd: p.shT, bolt: G.zapT || 0 }[id] || 0, used = !!G.used[i], k = used && T > 0 ? T / ITEM[id].t : 0, q = Math.round(k * 50) / 50; if (n._q !== q || n._u !== used) { n._q = q; n._u = used; n.children[1].style.transform = `scaleX(${q})`; n.classList.toggle('run', q > 0); n.classList.toggle('off', used && q <= 0); } }); },
   // 쓸데없는 드리프트: 단추와 속도계가 붉어진다
   lost(on) { if (this.ls !== on) { this.ls = on; app.classList.toggle('lost', on); } },
   hot(k, on) { const n = k === 'n' ? In.pN : In.pD; if (n._h !== on) { n._h = on; n.classList.toggle('hot', on); } }
@@ -10523,7 +10452,7 @@ const ICON = {
   can: 'M8 1h8v3h-1v2h1.500A2.500 2.500 0 0 1 19 8.500v12A2.500 2.500 0 0 1 16.500 23h-9A2.500 2.500 0 0 1 5 20.500v-12A2.500 2.500 0 0 1 7.500 6H9V4H8zM13.200 9L8.500 15.500h2.700L10.500 20.500 15.500 13.500h-2.800z',
   mag: 'M2 2h7v9.500a3 3 0 0 0 6 0V2h7v9.500a10 10 0 0 1-20 0zM2 6h7v2H2zM15 6h7v2h-7z', shd: 'M12 1l9.500 3.500v6.500c0 6-4 10-9.500 12-5.500-2-9.500-6-9.500-12V4.500zM12 4.600v14.900c3.900-1.700 6.300-4.600 6.300-8.700V6.900z',
   ink: 'M12 1c3.300 4.800 6.200 7.600 6.200 11.300a6.200 6.200 0 0 1-12.400 0C5.800 8.600 8.700 5.800 12 1zM4 17.500a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM19.500 17a2.800 2.800 0 1 1 0 5.600 2.800 2.800 0 0 1 0-5.600zM11.500 20.500a1.600 1.600 0 1 1 0 3.200 1.600 1.600 0 0 1 0-3.200z',
-  bolt: 'M13.500.5L3.500 14h6.300L8 23.500 20 9.500h-6.800z', wave: 'M1 3.500c4.800 0 8.400 1.700 11 6.200 2.600-4.500 6.200-6.200 11-6.200-1 5.600-4.200 8.600-8.600 9.200-.5 3.300.6 5.800 3.600 7.800H6c3-2 4.100-4.500 3.600-7.800C5.200 12.100 2 9.100 1 3.500z',
+  bolt: 'M13.500.5L3.500 14h6.300L8 23.500 20 9.500h-6.800z',
   eng: 'M7 3h9v2.500h-3V8h4l2 3h4v8h-4l-2 2.500H8.500L6 19H4v-3H1v-5h3V8h5V5.500H7z', gear: GEAR, tire: 'M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM12 6.500a5.500 5.500 0 1 1 0 11 5.500 5.500 0 0 1 0-11zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z', nos: 'M9 1h6v2.500h-1.200V6c2.200.7 3.700 2.500 3.700 5v9.500A2.500 2.500 0 0 1 15 23H9a2.500 2.500 0 0 1-2.500-2.500V11c0-2.500 1.500-4.300 3.700-5V3.500H9zM9 12v7h1.800v-3.600L13.200 19H15v-7h-1.800v3.600L10.800 12z', body: 'M1.500 15l1.800-5.500L9 8.500 12.500 5h5.500l3.500 4.500 1.500 1V16h-2.300a3.200 3.200 0 0 0-6.400 0h-4.100a3.200 3.200 0 0 0-6.400 0H1.500zM7 13.800a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400zM17.500 13.800a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400z',
   lock: 'M5.500 10V7.500a6.500 6.500 0 0 1 13 0V10H20.500v12.500h-17V10zM9 10h6V7.500a3 3 0 0 0-6 0z', cup: 'M6 1.500h12V4h4.500v3.500c0 3.300-2 5.400-5 6-.8 1.600-2 2.600-3.500 3.100V19.500h3.500v3H6.500v-3H10v-2.900c-1.500-.5-2.700-1.500-3.500-3.100-3-.6-5-2.700-5-6V4H6zM4.300 6.500v1c0 1.500.6 2.500 1.700 3V6.500zM19.700 6.500H18v4c1.100-.5 1.700-1.500 1.700-3z'
 }; Object.assign(ICON, { h: 'M12 1c1 4 4.500 5.500 4.500 10.500 0 2-.8 3.500-2 4.500.3-2-.5-3.500-2.500-5-2 1.500-2.800 3-2.500 5-1.200-1-2-2.500-2-4.500C7.500 6.500 11 5 12 1zM8 17.500h8l-1.500 3h-5zM10 21.500h4L12 24z', a: 'M1 9.500C8 8 15 7.500 23 9l-1 3C15 10.800 8 11 2 12.500zM5 13.800h2.500l1.500 6H6.500zM16.500 13.300H19L17.500 20H15zM3 4.500h18v2H3z', d: 'M12 2a10 10 0 0 1 9.700 7.600l-3.300.8A6.600 6.600 0 0 0 6.300 8.600L9 11.300H1V3.300l2.900 2.900A10 10 0 0 1 12 2zM2.600 14h3.600a6.600 6.600 0 0 0 11.600 1.800L15 13h8v8l-2.700-2.700A10 10 0 0 1 2.600 14zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z' }); const ico = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[id]}"/></svg>`;
@@ -11353,7 +11282,7 @@ const Co = {
     });
     this.byG.forEach((c, g) => { const q = R.g[g]; c.gs = null; if (q[0]) { c.pace = c.mul = clamp((+q[3] || .9) - mapEase(ids[ord.indexOf(g)], R.m), .5, 1); c.gs = gsOf(B, GSTY[q[4]] ? q[4] : 'line', c.pace); } });
     const p = G.cars[0], D = G.D; p.assist = D.assist; p.lock = D.lock; p.gain = D.gain; p.keep = D.keep || 0; this.R.o = [R.h, ...R.g.filter(q => !q[0] && q[1] !== R.h).map(q => q[1])]; this.drv = ''; this.cx = this.gx = this.ax = 0; this.gk = 0; this.ev = []; this.tkp = null; this.f1 = 0; this.over = false; this.lastF = performance.now(); Net.soft = true;
-    G.it = [['ink', 'bolt', 'wave'][Math.floor(rr() * 3)], 'shd', ['can', 'mag'][Math.floor(rr() * 2)]]; Quest.now = []; this.run = true; app.dataset.net = 1; raceReset(); Ai.load(); Wx.set(G.wp = Wx.ok(R.m, R.w) ? R.w : WXMAP[R.m].b); txt($('#tip'), '다른 사람을 기다리는 중'); $('#tip').hidden = false; this.back = this.clock() > 2; this.hush = this.back ? performance.now() + 1200 : 0;      /* 맵을 늦게 만들어 뒤늦게 들어오면 컴퓨터가 몰던 자리에서 잇는다 */ this.dirty = true; this.draw(); this.beat(performance.now());
+    G.it = [['ink', 'bolt'][Math.floor(rr() * 2)], 'shd', ['can', 'mag'][Math.floor(rr() * 2)]]; Quest.now = []; this.run = true; app.dataset.net = 1; raceReset(); Ai.load(); Wx.set(G.wp = Wx.ok(R.m, R.w) ? R.w : WXMAP[R.m].b); txt($('#tip'), '다른 사람을 기다리는 중'); $('#tip').hidden = false; this.back = this.clock() > 2; this.hush = this.back ? performance.now() + 1200 : 0;      /* 맵을 늦게 만들어 뒤늦게 들어오면 컴퓨터가 몰던 자리에서 잇는다 */ this.dirty = true; this.draw(); this.beat(performance.now());
   },
   // 출발하고 흐른 시간(초). 출발 시각을 아직 모르면 -99
   clock() { return this.R && this.R.go ? (Net.now() - this.R.go) / 1000 : -99; },
@@ -11400,7 +11329,7 @@ const Co = {
   struck(k, o) { this.tell('k', k, o.g, o.hitDir); o.hold = performance.now() + 700; },
   felt(c, e) {
     const [, t, a, b, x] = e, me = G.cars[0], hit = (o, f) => { if (!o || o === c) return; if (o === me) { if (G.mode === 'race' && !me.fin && me.shT <= 0) f(o, true); } else if (!o.net) { if (!o.fin) f(o); } else { f(o); o.hold = performance.now() + 700; } };
-    if (t === 'k') hit(this.byG[b], (o, my) => { if (o.hitT > 0 || o.safe > 0) return; knock(o, x < 0 ? -1 : 1); if (a === 1) { o.hitT = 2; Items.splat(o); } if (my) { G.shake = Math.max(G.shake, .8); Snd.fx('ko'); buzz([40, 30, 60]); Hud.until = 0; Hud.say([c.who.name + '의 ', em(['밀어내기', '먹물', '고래 파도'][a] || '밀어내기')], 4); } });
+    if (t === 'k') hit(this.byG[b], (o, my) => { if (o.hitT > 0 || o.safe > 0) return; knock(o, x < 0 ? -1 : 1); if (a === 1) { o.hitT = 2; Items.splat(o); } if (my) { G.shake = Math.max(G.shake, .8); Snd.fx('ko'); buzz([40, 30, 60]); Hud.until = 0; Hud.say([c.who.name + '의 ', em(['밀어내기', '먹물'][a] || '밀어내기')], 4); } });
     else if (t === 'z' && Array.isArray(a)) for (const g of a.slice(0, 8)) hit(this.byG[g], (o, my) => { if (my) { const n = performance.now(); if (n < (me.zapS || 0)) return; me.zapS = n + 8000; } o.slowT = ITEM.bolt.t; o.boostT = o.boostLv = 0; Items.zap(o); if (my) { G.shake = Math.max(G.shake, .6); G.fl = [1.1, 1.25, 1.1, RM ? .05 : .11]; Snd.fx('bolt'); buzz([30, 20, 60]); Hud.until = 0; Hud.say([c.who.name + '의 ', em('번개')], 4); } });
     else if (t === 's') { const h = Hz.list[a]; if (h && !h.fly && !h.gone) { h.fly = .001; h.fd = b < 0 ? -1 : 1; h.v = Math.max(h.v, c.v * .9); } }
   },
@@ -11670,7 +11599,7 @@ function startRace() {
   G.it = G.ta ? [] : save.slot.filter(q => save.it[q] > 0); if (G.gp || G.ta) Quest.now = []; else if (!Quest.now.length || Quest.for !== MAP.id + Quest.key()) Quest.list(); Quest.for = ''; Quest.now.forEach(o => { o.done = o.fail = false; }); raceReset(); if (G.gp) GP.arm(); else if (!G.ta) Crew.arm(); starter(); Mus.race(songId(MAP), 2.85); Wx.set(G.wp = G.gp ? save.gp.w[G.gp.r] : lg ? WXMAP[MAP.id].b : G.ta ? Ta.plan(MAP.id) : Wx.roll(MAP.id, wxSel(MAP.id))); if (G.ta) { Ta.nx = null; Ta.arm(); }
 }
 // 새 경주를 위해 지난 것을 치우고 출발선 화면으로
-function raceReset() { Lap.reset(); Lap.bad = 0; if (!G.gp) $('#qc .qh').textContent = '퀘스트'; G.sz = null; Hud.lost(false); G.used = G.it.map(() => false); G.zapT = 0; Hud.setItems(); Caps.reset(); clearFx(); Hud.colors(); Hud.r = 0; G.rt = 0; G.cT = 0; G.cN = 0; G.order = 0; G.whale = false; G.finZ = false; G.lap = 1; Hz.reset(); $('#qcl').replaceChildren(...Quest.now.map(o => questRow(o, false))); G.qt = 0; G.told = new Set(); G.coach = { drift: 0, nitro: 0, waste: 0 }; G.fw = 0; G.endT = 0; G.rank = G.cars.length; G.pr = 0; $('#msg').replaceChildren(); setMode('count'); }
+function raceReset() { Lap.reset(); Lap.bad = 0; if (!G.gp) $('#qc .qh').textContent = '퀘스트'; G.sz = null; Hud.lost(false); G.used = G.it.map(() => false); G.zapT = 0; Hud.setItems(); Caps.reset(); clearFx(); Hud.colors(); Hud.r = 0; G.rt = 0; G.cT = 0; G.cN = 0; G.order = 0; G.finZ = false; G.lap = 1; Hz.reset(); $('#qcl').replaceChildren(...Quest.now.map(o => questRow(o, false))); G.qt = 0; G.told = new Set(); G.coach = { drift: 0, nitro: 0, waste: 0 }; G.fw = 0; G.endT = 0; G.rank = G.cars.length; G.pr = 0; $('#msg').replaceChildren(); setMode('count'); }
 // 처음 세 번은 달리는 법을 알려 준다
 function starter() { const t = $('#tip'); if (save.runs < 3) { const k = matchMedia('(hover:hover) and (pointer:fine)').matches; txt(t, k ? Keys.steer() + '로 조향하세요.\n가속은 자동입니다.' : '핸들을 좌우로 미세요.\n가속은 자동입니다.'); t.hidden = false; } else t.hidden = true; if (Tilt.use() && save.tl < 3) { save.tl++; txt(t, '휴대폰을 핸들처럼 돌리세요.\n가속은 자동입니다.'); t.hidden = false; } save.runs++; store(); }
 // 퀘스트 한 줄: 이룬 것은 체크, 목표, 보수
@@ -11706,9 +11635,9 @@ function ev(n, c, a, b, d, e) {
   }
   else if (n === 'waste') { if (me && live) { Snd.fx('lose_'); buzz(25); if (G.coach.waste++ < 3) Hud.say(['속도가 줄어듭니다', sm('드리프트는 굽은 길에서만')], 3); } }
   else if (n === 'ko') { const q = fwd(); Fx.sparks({ x: a.px, y: a.py + .5, z: a.pz }, q[0] * .7, 3, q[1] * .7, 22); G.shake = Math.max(G.shake, .6); if (me && live) { Snd.fx('ko'); PartSnd.hit(1); buzz([30, 30, 50]); Hud.say([a.who.name + ' 밀어내기 ', em('+' + 35 * c.sp.tr.ko)], 2); } if (Co.run && me) Co.struck(0, a); }
-  else if (n === 'item') { if (!me) return; const q = fwd(); if (a !== 'wave') Snd.fx(a); else Snd.fx('wave'); if (a === 'can') { Fx.pop({ x: c.px, y: c.py + .8, z: c.pz }, [.4, 1.7, 4], 30); G.fl = [.2, .6, 1.6, RM ? .06 : .10]; } else if (a === 'ink') Items.ink(c); else if (a === 'bolt') { G.zapT = ITEM.bolt.t; G.fl = [1.1, 1.25, 1.1, RM ? .05 : .11]; } else if (a === 'wave') { G.shake = Math.max(G.shake, .6); G.fl = [.4, 1.1, 1.8, RM ? .06 : .12]; } Hud.until = 0; Hud.say([ITEM[a].name], 4); }
+  else if (n === 'item') { if (!me) return; const q = fwd(); Snd.fx(a); if (a === 'can') { Fx.pop({ x: c.px, y: c.py + .8, z: c.pz }, [.4, 1.7, 4], 30); G.fl = [.2, .6, 1.6, RM ? .06 : .10]; } else if (a === 'ink') Items.ink(c); else if (a === 'bolt') { G.zapT = ITEM.bolt.t; G.fl = [1.1, 1.25, 1.1, RM ? .05 : .11]; } Hud.until = 0; Hud.say([ITEM[a].name], 4); }
   else if (n === 'smash') { const q = fwd(); Fx.sparks({ x: c.px, y: c.py + .6, z: c.pz }, q[0] * .8, 4, q[1] * .8, 24); if (me) { G.shake = Math.max(G.shake, .7); c.give(18); if (live) { Snd.fx('ko'); buzz([30, 30, 50]); Hud.say(['튕겨 내기 ', em('+18')], 2); } if (Co.run) Co.tell('s', Hz.list.indexOf(a), a.fd); } }
-  else if (n === 'zapped') Items.zap(a); else if (n === 'inked') { Items.splat(a); if (Co.run && me) Co.struck(1, a); } else if (n === 'washed') { if (Co.run && me) Co.struck(2, a); const q = fwd(); Fx.sparks({ x: a.px, y: a.py + .5, z: a.pz }, q[0] * .7, 4, q[1] * .7, 14, [1.4, 2.6, 4]); Snd.fx('ko'); if (live) Hud.say([a.who.name + ' 밀어내기'], 3); }
+  else if (n === 'zapped') Items.zap(a); else if (n === 'inked') { Items.splat(a); if (Co.run && me) Co.struck(1, a); }
   else if (n === 'bump') { if (me) { G.shake = Math.max(G.shake, .28); const q = fwd(); Fx.sparks(P, q[0] * .8, 1, q[1] * .8, 5); if (live) { Snd.fx('bump'); PartSnd.hit(clamp(a / 14, .25, .9)); buzz(20); } } }
 }
 
@@ -12129,8 +12058,8 @@ function advance(dt) {
   // 차 자세, 입자
   Fpv.turn(dt); for (const c of G.cars) { const o = pose(c, dt); if (c === p && Fpv.t > 0) Fpv.take(c, o); if (G.mode !== 'count' && m !== 'garage' && m !== 'cere') emit(c, o, sdt); if (c === p) { Storm.step(c, o, sdt); const ba = o.Z; U.uCarP.value.set(o.P.x + ba.x * 3.2, o.P.y + .5, o.P.z + ba.z * 3.2); { const f = Storm.f, w = f * (.40 - .042 * f + .04 * Math.sin(U.uTime.value * 40)) * (Sun.on ? 1 : .64 - .05 * f) * (1 + .8 * Storm.fl), g = Storm.gc; U.uCarC.value.set(g[0] * w, g[1] * w, g[2] * w); } U.uHead.value.set(Track.fold(c.s) + 1.2, c.d, Math.tan(clamp(c.psi + c.slip, -.8, .8)), LOOK.head); } else Gale.step(c, o, sdt); Wx.halo(c, o); } if (G.ta === 'ta') Ta.draw(dt); Wx.hm.geometry.attributes.iP.needsUpdate = true; Gale.draw(); Cars.flush(); Jet.flush(); Burn.step(sdt); Limit.step(sdt); Part.step(sdt); [...trailF, ...trailL, ...skid].forEach(t => t.step(sdt)); Aura.tick(sdt);
   { const v = m !== 'title' && m !== 'garage' && m !== 'cere'; Caps.m.visible = Caps.q.visible = v; } Items.step(p, G.cars, sdt);
-  // 고래, 불꽃놀이
-  Wx.step(dt, clamp(p.s - 6, 0, Track.N - 2)); Whale.step(p.s, sdt); if (G.mode === 'race') { if (G.whale !== Whale.k && p.s > Whale.a + 6 && p.s < Whale.b + 90) { G.whale = Whale.k; Snd.fx('whale'); buzz([40, 60, 90]); G.shake = Math.max(G.shake, .5); } if (Track.laps) { const lp = Math.floor(Math.max(0, p.s - START_S) / Track.L1) + 1; if (lp !== G.lap && lp <= Track.laps) { G.lap = lp; if (lp > 1 && !G.ta && (G.gp || Co.run || Lap.bad)) Hud.say([lp === Track.laps ? '마지막 바퀴' : lp + '바퀴째'], 4); } } else { const fz = zoneOf('final'); if (!G.finZ && fz && p.s > fz.s0 + 20) { G.finZ = true; Hud.say(['마지막 직선'], 3); } } } if (MAP.fw && p.s > Track.FINISH - 1050 && G.mode !== 'count' && m !== 'garage') { G.fw = (G.fw || 0) - sdt; if (G.fw <= 0) { G.fw = p.s > Track.FINISH ? rnd(.22, .6) : rnd(.45, 1.1); const s = p.s + rnd(120, 260), c = pick(Math.random, [[5, 1.2, .8], [5, 3.6, .8], [.8, 2.6, 5], [1.2, 4.6, 1.8], [4.6, 1.2, 4]]); Track.pos(s, rnd(70), rnd(34, 74), tp); Fx.burst(tp.x, tp.y, tp.z, c); if (G.mode !== 'title' && Math.random() < .5) Snd.fx('boom'); } }
+  // 불꽃놀이
+  Wx.step(dt, clamp(p.s - 6, 0, Track.N - 2)); if (G.mode === 'race') { if (Track.laps) { const lp = Math.floor(Math.max(0, p.s - START_S) / Track.L1) + 1; if (lp !== G.lap && lp <= Track.laps) { G.lap = lp; if (lp > 1 && !G.ta && (G.gp || Co.run || Lap.bad)) Hud.say([lp === Track.laps ? '마지막 바퀴' : lp + '바퀴째'], 4); } } else { const fz = zoneOf('final'); if (!G.finZ && fz && p.s > fz.s0 + 20) { G.finZ = true; Hud.say(['마지막 직선'], 3); } } } if (MAP.fw && p.s > Track.FINISH - 1050 && G.mode !== 'count' && m !== 'garage') { G.fw = (G.fw || 0) - sdt; if (G.fw <= 0) { G.fw = p.s > Track.FINISH ? rnd(.22, .6) : rnd(.45, 1.1); const s = p.s + rnd(120, 260), c = pick(Math.random, [[5, 1.2, .8], [5, 3.6, .8], [.8, 2.6, 5], [1.2, 4.6, 1.8], [4.6, 1.2, 4]]); Track.pos(s, rnd(70), rnd(34, 74), tp); Fx.burst(tp.x, tp.y, tp.z, c); if (G.mode !== 'title' && Math.random() < .5) Snd.fx('boom'); } }
   // 안내
   if (G.mode === 'race') { const full = p.nitro >= TANK, cv = Track.nextCurve(p.s), nearC = cv && cv.s0 - p.s < 105 && p.s < cv.s1 - 30; Hud.hot('n', full && !p.boostLv && Math.abs(Track.k(p.s + 60)) < 1 / 260); Hud.hot('d', !p.drift && nearC && p.v > 30 && Math.max(p.bent(cv.dir), p.bent(cv.dir, true)) > .4); Hud.lost(p.drift && p.waste > .2); if (nearC && !G.cvs && G.coach.drift < 3) { G.cvs = cv; Hud.say(['급커브', sm(driftAuto() ? '핸들을 꺾으면 드리프트' : '누른 채 좌우로 꺾기')], 2); } if (G.cvs && G.cvs !== cv) G.cvs = null; { const ar = p.armed && G.mode === 'race'; if (ar !== !!G.armed) { G.armed = ar; In.pD.classList.toggle('arm', ar); } G.armT = ar && p.v > 26 ? (G.armT || 0) + dt : 0; if (G.armT > .7 && (G.coach.arm | 0) < 3) { G.armT = -4; G.coach.arm = (G.coach.arm | 0) + 1; Hud.say(['드리프트 대기', sm('꺾는 쪽으로 미끄러집니다')], 2); } } if (full && !p.boostLv && G.coach.nitro < 2 && !G.nSay && G.rt > 2.5) { G.nSay = 1; Hud.say(['탱크 가득', sm('나이트로를 누르세요')], 2); } if (p.boostLv) G.nSay = 0; }
   // 처음 만나는 길: 갈림길, 공중제비, 유리관, 일반 차를 한 경주에 한 번씩 알린다
@@ -12259,9 +12188,9 @@ let loadN = 0;
 async function loadMap(id, keep) {
   const mp = MAPS.find(m => m.id === id) || MAPS[0], n = G.busy = ++loadN, step = async v => { bar(v); await nap(); return n === loadN; }; if (!keep) save.map = mp.id; store(); setMode('load'); if (save.pv && !Co.run) Mus.pick(songId(mp), .82); Mus.tick(); view.style.background = skyCss(mp); $('#load').hidden = false; $('#msg').replaceChildren(); syncMenu(); $('#start').disabled = true;
   try {
-    if (!await step(.03) || !await World.load(mp, renderer, step)) return false; Caps.load(); Whale.load(); Air.load(); Wx.load(); Hud.load(); lineup(); clearFx(); grid(); fit(); Quest.now = []; if (!await step(.9)) return false;
+    if (!await step(.03) || !await World.load(mp, renderer, step)) return false; Caps.load(); Air.load(); Wx.load(); Hud.load(); lineup(); clearFx(); grid(); fit(); Quest.now = []; if (!await step(.9)) return false;
     // 셰이더를 미리 준비하고, 풍경이 다른 두 곳을 한 번씩 그려 둔다
-    G.mode = 'title'; G.aI = 0; attract(); advance(.016); if (renderer.compileAsync) await Promise.race([renderer.compileAsync(scene, cam), new Promise(r => setTimeout(r, 4000))]); if (n !== loadN) return false; for (const i of [0, 3]) { G.aI = i; attract(); for (const c of G.cars) c.boostLv = 1; G.mode = 'title'; advance(.016); Whale.m.visible = Items.w.visible = Items.sh.visible = Storm.mb.visible = Storm.mw.visible = Storm.mr.visible = Gale.mb.visible = Gale.mr.visible = true; draw(); if (relite()) draw(); if (i && !q.on) { q.on = true; if (location.hash !== '#dev') probe(); } Items.clear(); G.mode = 'load'; if (!await step(.94 + i * .02)) return false; }
+    G.mode = 'title'; G.aI = 0; attract(); advance(.016); if (renderer.compileAsync) await Promise.race([renderer.compileAsync(scene, cam), new Promise(r => setTimeout(r, 4000))]); if (n !== loadN) return false; for (const i of [0, 3]) { G.aI = i; attract(); for (const c of G.cars) c.boostLv = 1; G.mode = 'title'; advance(.016); Items.sh.visible = Storm.mb.visible = Storm.mw.visible = Storm.mr.visible = Gale.mb.visible = Gale.mr.visible = true; draw(); if (relite()) draw(); if (i && !q.on) { q.on = true; if (location.hash !== '#dev') probe(); } Items.clear(); G.mode = 'load'; if (!await step(.94 + i * .02)) return false; }
   } catch (e) { if (n !== loadN) return false; G.busy = 0; console.error(e); fail('맵을 만드는 중 문제가 생겼습니다. 다른 맵을 고르거나 새로고침해 주세요.', true); return false; }
   $('#load').hidden = true; G.busy = 0; toTitle(); return true;
 }
@@ -12269,7 +12198,7 @@ async function boot(data) {
   menus(); try { renderer = new THREE.WebGLRenderer({ canvas: $('#cv'), antialias: false, alpha: false, stencil: false, depth: false, powerPreference: 'high-performance' }); } catch (e) { renderer = null; } if (!renderer || !renderer.capabilities.isWebGL2) { renderer = null; return fail('이 브라우저에서는 3D 화면(WebGL2)을 켤 수 없습니다. 최신 Chrome이나 Safari에서 열어 주세요.'); }
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.info.autoReset = true; $('#cv').addEventListener('webglcontextlost', e => { e.preventDefault(); Gfx.lost(); loadN++; Snd.ac && Snd.frame(G.cars[0], { live: false, menu: true }); setMode('load'); $('#start').disabled = true; fail('그래픽이 멈췄습니다. 화면을 누르면 다시 엽니다.'); addEventListener('pointerup', () => location.reload(), { once: true }); });
   try {
-    await Promise.race([Promise.all(['900 40px "Black Han Sans"', '900 40px "Do Hyeon"', '700 20px "Barlow Condensed"', 'italic 800 20px "Barlow Condensed"'].map(f => document.fonts.load(f, '가0'))), new Promise(r => setTimeout(r, 2600))]).catch(() => {}); await nap(); buildNoise(); buildSkyTex(); Post.init(renderer); Shadow.init(); Env.init(renderer); Gfx.load(); Perf.load(); setLv(Gfx.first()); Cars.init(8); G.cars = G.all = Array.from({ length: 8 }, (_, i) => new Car(i)); Part.init(); Jet.init(8); Burn.init(8); Limit.init(8); Storm.init(); Gale.init(8); Air.init(); Wx.init(); Whale.init(); Items.init();
+    await Promise.race([Promise.all(['900 40px "Black Han Sans"', '900 40px "Do Hyeon"', '700 20px "Barlow Condensed"', 'italic 800 20px "Barlow Condensed"'].map(f => document.fonts.load(f, '가0'))), new Promise(r => setTimeout(r, 2600))]).catch(() => {}); await nap(); buildNoise(); buildSkyTex(); Post.init(renderer); Shadow.init(); Env.init(renderer); Gfx.load(); Perf.load(); setLv(Gfx.first()); Cars.init(8); G.cars = G.all = Array.from({ length: 8 }, (_, i) => new Car(i)); Part.init(); Jet.init(8); Burn.init(8); Limit.init(8); Storm.init(); Gale.init(8); Air.init(); Wx.init(); Items.init();
     Aura.init(); trailF = [0, 1].map(() => { const t = new Trail(46, 0); t.life = .33; t.wide = 1.0; return t; }); trailL = [0, 1].map(() => { const t = new Trail(40, 1); t.life = .5; return t; }); skid = [0, 1].map(() => { const t = new Trail(110, 2); t.life = 3.2; return t; }); In.init(); Hud.init(); Tilt.init(); new ResizeObserver(refit).observe(view);
   } catch (e) { console.error(e); return fail('화면을 만드는 중 문제가 생겼습니다. 앱을 닫았다가 다시 여세요.'); }
   const r = data && data.race; if (r) { save.game = LEAGUE[r.lg] ? 'lg' : 'free'; if (LEAGUE[r.lg]) save.lt = r.lg; else if (MAPS.some(m => m.id === r.map)) save.map = r.map; } requestAnimationFrame(frame); if (GP.on) GP.show('main'); if (await loadMap(wantMap(), true) && r) restore(r); else if (GP.on && !Co.auto) { if (data && data.gp && GP.saved()) GP.resume(); } else if (!Carry.keeps && !Co.auto && G.mode === 'title') { $('#sub').textContent = '창을 닫으면 진행이 사라집니다. 차고의 [진행 옮기기]로 보관하세요'; setTimeout(() => { if (G.mode === 'title') syncMenu(); }, 7000); } else if (Co.auto) { Co.auto = false; Co.open(true); Co.join(Co.num); } setTimeout(() => $('#turn').classList.add('off'), 1100); Cloud.init();
@@ -12279,7 +12208,7 @@ const KEEP = ['s', 'd', 'v', 'psi', 'y', 'nitro', 'fin', 'time', 'pace', 'st'];
 function snap() { if (G.gp) { GP.keep(); return { gp: 1 }; } return Co.run || G.ta ? {} : G.mode === 'race' || G.mode === 'pause' && G.was === 'race' ? { race: { map: MAP.id, lg: G.lg, used: G.it.filter((q, i) => G.used[i]), diff: save.diff, wp: G.wp, rt: G.rt, order: G.order, crew: Crew.now, cars: G.cars.map(c => Object.fromEntries(KEEP.map(k => [k, c[k]]))) } } : {}; }
 function restore(r) { try { if ((r.map || 'harbor') !== MAP.id) return; save.diff = DIFF[r.diff] ? r.diff : save.diff; if (!(Crew.keep = Crew.fix(r.crew))) return; startRace(); if (Wx.ok(MAP.id, r.wp)) Wx.set(G.wp = r.wp); r.cars.forEach((o, i) => { Object.assign(G.cars[i], o); if (i) G.cars[i].mul = G.cars[i].pace; }); if (r.used) G.used = G.it.map(q => r.used.includes(q)); G.rt = r.rt; Lap.bad = 1; Lap.n = Lap.N; G.order = r.order; G.cN = 9; for (let t = 0; t < r.rt; t += .1) Hz.step(.1); Quest.step(G.cars[0], true); setMode('race'); advance(.001); togglePause(true); draw(); } catch (e) { toTitle(); } }
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(snap); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
-if (location.hash === '#dev') window.NH = { Fpv, FPS_, VIEWS, Sec, tuneNext, tuneNow, TUNES, KMH, PartSnd, PSH, partNums, Fit, tierOf, hitOf, HITK, HITS, collide, pullOf, boostPush, boostFade, fixU, topU, partLv, uniJoin, fixUni, Aura, Deco, DECO, RIMS, RIMC, Ai, Crew, drive, GSTY, GS0, START_S, get PADS() { return PADS; }, crewOf, gsOf, gpFit, gpPow, paceOf, rxOf, Rare, Motor, Rival, Burst, Tyre, Amb, Apx, APS, Dsp, MOT, BST, AMB, ROADK, specOf, upv, UPS, RARES, ratingOf, ev, Storm, Gale, Burn, Morph, Part, Limit, LIM, makeTrack, Hz, Co, Net, DIFF, Quest, QUEST, GP, Cere, Uni, TV, TVIEW, Full, UQ, UGOAL, UCUT, GPK, GPD, GPR, GMAP, PACE_ME, PACE_AI, mapEase, MAPDB, gpTable, gpCourse, gpField, gpPow, gpFit, fixGp, LEAGUES, PARTS, partCost, mySpec, LV, setLv, pickLv, probe, quality, GRAPHICS_CONFIG, cfgOf, levelOf, Gfx, Dev, Perf, STEER, DRIFT, driftAuto, LAMPS, Detail, Tex, sizeTo, relite, refit, In_: () => In, get avg() { return avg; }, set avg(v) { avg = v; }, G, In, Env, Shadow, Wx, WX, WXMAP, SONGS, Bank, Mus, mkit, setPalette, Gar, Lg, Items, Tilt, Rot, Setup, Note, Wake, BODIES, CARS, Cloud, go, useItem, startRace, lineup, fixSave, store, setMode, toTitle, syncMenu: a => syncMenu(a), get chunks() { return chunks; }, get Track() { return Track; }, get MAP() { return MAP; }, MAPS, advance, draw, startRace, loadMap, tick, cam, C3, Cars, Caps, World, U, LOOK, Sun, Whale, fit, q, Hud, Snd, Post, Ta, Td, Lap, Gho, Marks, runPut, recJoin, medalOf, goalOf, save, CAR, renderer: () => renderer, get scene() { return { scene, sky: Mat.sky }; }, stop: () => { frame = () => {}; } };
+if (location.hash === '#dev') window.NH = { Fpv, FPS_, VIEWS, Sec, tuneNext, tuneNow, TUNES, KMH, PartSnd, PSH, partNums, Fit, tierOf, hitOf, HITK, HITS, collide, pullOf, boostPush, boostFade, fixU, topU, partLv, uniJoin, fixUni, Aura, Deco, DECO, RIMS, RIMC, Ai, Crew, drive, GSTY, GS0, START_S, get PADS() { return PADS; }, crewOf, gsOf, gpFit, gpPow, paceOf, rxOf, Rare, Motor, Rival, Burst, Tyre, Amb, Apx, APS, Dsp, MOT, BST, AMB, ROADK, specOf, upv, UPS, RARES, ratingOf, ev, Storm, Gale, Burn, Morph, Part, Limit, LIM, makeTrack, Hz, Co, Net, DIFF, Quest, QUEST, GP, Cere, Uni, TV, TVIEW, Full, UQ, UGOAL, UCUT, GPK, GPD, GPR, GMAP, PACE_ME, PACE_AI, mapEase, MAPDB, gpTable, gpCourse, gpField, gpPow, gpFit, fixGp, LEAGUES, PARTS, partCost, mySpec, LV, setLv, pickLv, probe, quality, GRAPHICS_CONFIG, cfgOf, levelOf, Gfx, Dev, Perf, STEER, DRIFT, driftAuto, LAMPS, Detail, Tex, sizeTo, relite, refit, In_: () => In, get avg() { return avg; }, set avg(v) { avg = v; }, G, In, Env, Shadow, Wx, WX, WXMAP, SONGS, Bank, Mus, mkit, setPalette, Gar, Lg, Items, Tilt, Rot, Setup, Note, Wake, BODIES, CARS, Cloud, go, useItem, startRace, lineup, fixSave, store, setMode, toTitle, syncMenu: a => syncMenu(a), get chunks() { return chunks; }, get Track() { return Track; }, get MAP() { return MAP; }, MAPS, advance, draw, startRace, loadMap, tick, cam, C3, Cars, Caps, World, U, LOOK, Sun, fit, q, Hud, Snd, Post, Ta, Td, Lap, Gho, Marks, runPut, recJoin, medalOf, goalOf, save, CAR, renderer: () => renderer, get scene() { return { scene, sky: Mat.sky }; }, stop: () => { frame = () => {}; } };
 }
 </script>
 </body>
